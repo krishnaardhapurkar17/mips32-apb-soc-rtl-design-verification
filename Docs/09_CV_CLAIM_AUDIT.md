@@ -16,7 +16,7 @@ Prevent unsupported or exaggerated claims in the CV, LinkedIn profile, GitHub RE
 | Implemented GPIO | Register read/write tests |
 | Implemented UART | Serial-frame test and waveform |
 | Implemented timer/interrupt | Expiry and interrupt tests |
-| Developed SystemVerilog assertions | Not implemented; do not claim |
+| Developed SystemVerilog assertions | Native procedural assertions instantiated in CPU/APB testbenches; Icarus limitations documented |
 | Added assertion-style Python/Cocotb checks | Driver/scoreboard checks and regression result |
 | Developed a scoreboard | Independent reference model and mismatch demonstration |
 | Developed constrained-random verification | Random generator, seeds and run logs |
@@ -79,7 +79,7 @@ Approved wording:
 
 > Built a Python/Cocotb verification environment with an independent CPU model, commit scoreboard, seeded programs, APB reference checks, and an ALU fault-injection test that demonstrates checker sensitivity.
 
-No SystemVerilog Assertions, UVM, formal proof, full MIPS32 compliance, full AMBA compliance, technology-mapped area, or timing closure is claimed.
+No SystemVerilog covergroups, UVM, formal proof, full MIPS32 compliance, full AMBA compliance, technology-mapped area, or timing closure is claimed.
 
 ## Interview defense checklist
 

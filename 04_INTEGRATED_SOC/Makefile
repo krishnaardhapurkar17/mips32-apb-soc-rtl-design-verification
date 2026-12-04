@@ -23,6 +23,9 @@ SHELL := /bin/bash
 
 .PHONY: test lint
 
+$(BUILD_DIR):
+	mkdir -p $(BUILD_DIR)
+
 test: $(SIM)
 	mkdir -p $(BUILD_DIR)
 	vvp $(SIM) | tee $(BUILD_DIR)/integrated_soc.log

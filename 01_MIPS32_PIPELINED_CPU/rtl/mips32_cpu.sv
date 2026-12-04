@@ -48,6 +48,9 @@ module mips32_cpu #(
     logic decode_immediate_zero_extend;
     logic decode_check_overflow;
     logic decode_illegal;
+    logic decode_jump;
+    logic decode_jump_register;
+    logic decode_link_register;
     logic [3:0] decode_alu_operation;
     logic [31:0] register_read_a;
     logic [31:0] register_read_b;
@@ -74,6 +77,9 @@ module mips32_cpu #(
     logic        idex_branch_not_equal;
     logic        idex_check_overflow;
     logic        idex_illegal;
+    logic        idex_jump;
+    logic        idex_jump_register;
+    logic        idex_link_register;
 
     logic [31:0] execute_operand_a;
     logic [31:0] execute_operand_b_register;
@@ -83,6 +89,9 @@ module mips32_cpu #(
     logic [4:0] execute_destination;
     logic branch_taken;
     logic [31:0] branch_target;
+    logic [31:0] jump_target;
+    logic [3:0]  jump_region;
+    logic        jump_taken;
     logic execute_alignment_error;
     logic execute_exception;
     logic [2:0] execute_exception_code;
@@ -141,6 +150,9 @@ module mips32_cpu #(
         .immediate_zero_extend_o(decode_immediate_zero_extend),
         .check_overflow_o(decode_check_overflow),
         .illegal_instruction_o(decode_illegal),
+        .jump_o(decode_jump),
+        .jump_register_o(decode_jump_register),
+        .link_register_o(decode_link_register),
         .alu_operation_o(decode_alu_operation)
     );
 
@@ -182,6 +194,10 @@ module mips32_cpu #(
     always @* begin
         execute_operand_a = idex_operand_a;
         execute_operand_b_register = idex_operand_b;
+        if (idex_alu_operation >= 4'd7 &&
+            idex_alu_operation <= 4'd9)
+            execute_operand_a =
+                {27'b0, idex_instruction[10:6]};
         if (exmem_valid && exmem_register_write &&
             !exmem_memory_read && exmem_destination != 5'd0 &&
             exmem_destination == idex_rs)
@@ -203,8 +219,17 @@ module mips32_cpu #(
 
     assign execute_operand_b = idex_alu_uses_immediate
         ? idex_immediate : execute_operand_b_register;
-    assign execute_destination = idex_destination_is_rd ? idex_rd : idex_rt;
+    assign execute_destination =
+        idex_link_register ? 5'd31 :
+        (idex_destination_is_rd ? idex_rd : idex_rt);
     assign branch_target = idex_pc + 32'd4 + (idex_immediate << 2);
+    assign jump_region = idex_pc[31:28] +
+        ((idex_pc[27:0] >= 28'h0fffffc) ? 4'd1 : 4'd0);
+    assign jump_target = idex_jump_register
+        ? execute_operand_a
+        : {jump_region, idex_instruction[25:0], 2'b00};
+    assign jump_taken = idex_valid &&
+        (idex_jump || idex_jump_register);
     assign branch_taken = idex_valid &&
         ((idex_branch_equal &&
           (execute_operand_a == execute_operand_b_register)) ||
@@ -236,8 +261,9 @@ module mips32_cpu #(
     );
 
     assign debug_load_stall_o = load_use_stall && !data_memory_stall;
-    assign debug_branch_flush_o = branch_taken && !execute_exception &&
-                                  !data_memory_stall;
+    assign debug_branch_flush_o =
+        (branch_taken || jump_taken) && !execute_exception &&
+        !data_memory_stall;
     assign commit_valid_o = memwb_valid;
     assign commit_pc_o = memwb_pc;
     assign commit_instruction_o = memwb_instruction;
@@ -274,6 +300,9 @@ module mips32_cpu #(
             idex_branch_not_equal <= 1'b0;
             idex_check_overflow <= 1'b0;
             idex_illegal <= 1'b0;
+            idex_jump <= 1'b0;
+            idex_jump_register <= 1'b0;
+            idex_link_register <= 1'b0;
             exmem_valid <= 1'b0;
             exmem_pc <= 32'b0;
             exmem_instruction <= 32'b0;
@@ -342,11 +371,13 @@ module mips32_cpu #(
                     exmem_destination <= execute_destination;
                     exmem_memory_read <= idex_memory_read;
                     exmem_memory_write <= idex_memory_write;
-                    exmem_alu_result <= execute_result;
+                    exmem_alu_result <= idex_link_register
+                        ? idex_pc + 32'd8 : execute_result;
                     exmem_store_data <= execute_operand_b_register;
 
-                    if (branch_taken) begin
-                        program_counter <= branch_target;
+                    if (branch_taken || jump_taken) begin
+                        program_counter <= branch_taken
+                            ? branch_target : jump_target;
                         ifid_valid <= 1'b0;
                         idex_valid <= 1'b0;
                     end else if (load_use_stall) begin
@@ -380,6 +411,9 @@ module mips32_cpu #(
                         idex_branch_not_equal <= decode_branch_not_equal;
                         idex_check_overflow <= decode_check_overflow;
                         idex_illegal <= decode_illegal;
+                        idex_jump <= decode_jump;
+                        idex_jump_register <= decode_jump_register;
+                        idex_link_register <= decode_link_register;
                     end
                 end
             end

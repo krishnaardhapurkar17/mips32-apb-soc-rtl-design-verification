@@ -12,6 +12,10 @@ This project is a 32-bit five-stage IF/ID/EX/MEM/WB processor implementing the b
 
 The instruction port is combinational. The data port is a request/ready/error handshake and remains stable through wait states. Signed overflow, unsupported instructions, and data-interface errors halt the CPU with a sticky exception code; no exception vector or handler is implemented. A commit/debug port exposes retired instruction and side-effect information.
 
+Supported instructions: `ADD`, `ADDU`, `SUB`, `SUBU`, `AND`, `OR`, `XOR`, `NOR`,
+`SLT`, `SLL`, `SRL`, `SRA`, `JR`, `ADDI`, `SLTI`, `ANDI`, `ORI`, `XORI`,
+`LW`, `SW`, `BEQ`, `BNE`, `J`, and `JAL`.
+
 ## Build and verification
 
 From this directory in Ubuntu/WSL:

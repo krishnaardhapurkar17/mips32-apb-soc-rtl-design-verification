@@ -1,0 +1,6 @@
+PASS: apb_results.xml
+PASS: cpu_results.xml
+PASS: fault_injection_results.xml
+PASS: fault_recovery_results.xml
+PASS: python_model_results.xml
+FINAL: PASS

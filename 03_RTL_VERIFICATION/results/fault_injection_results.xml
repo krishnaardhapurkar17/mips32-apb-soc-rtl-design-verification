@@ -1,16 +1,16 @@
 <?xml version='1.0' encoding='utf-8'?>
-<testsuites name="cocotb tests"><testsuite name="test_cpu_cocotb" errors="0" failures="1" skipped="0" tests="1" time="0.001" timestamp="2026-12-04T17:19:56.268779+00:00" hostname="Krishna"><testcase classname="test_cpu_cocotb" name="directed_architectural_scoreboard" time="0.001"><failure message="seed=12648430 PC=0x00000000: register data mismatch; r1 expected 0x0000000a, got 0x0000000b" type="AssertionError">Traceback (most recent call last):
-  File "/mnt/d/rtl project/03_RTL_VERIFICATION/cocotb_cpu/test_cpu_cocotb.py", line 199, in directed_architectural_scoreboard
+<testsuites name="cocotb tests"><testsuite name="test_cpu_cocotb" errors="0" failures="1" skipped="0" tests="1" time="0.001" timestamp="2026-12-04T18:14:26.501633+00:00" hostname="Krishna"><testcase classname="test_cpu_cocotb" name="directed_architectural_scoreboard" time="0.001"><failure message="seed=12648430 PC=0x00000000: register data mismatch; r1 expected 0x0000000a, got 0x0000000b" type="AssertionError">Traceback (most recent call last):
+  File "/mnt/d/rtl project/03_RTL_VERIFICATION/cocotb_cpu/test_cpu_cocotb.py", line 203, in directed_architectural_scoreboard
     result = await run_scoreboarded_program(
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
         dut, program, final_pc, seed=0xC0FFEE, maximum_wait=3
         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
     )
     ^
-  File "/mnt/d/rtl project/03_RTL_VERIFICATION/cocotb_cpu/test_cpu_cocotb.py", line 139, in run_scoreboarded_program
+  File "/mnt/d/rtl project/03_RTL_VERIFICATION/cocotb_cpu/test_cpu_cocotb.py", line 143, in run_scoreboarded_program
     raise AssertionError(
     ...&lt;3 lines&gt;...
     )
 AssertionError: seed=12648430 PC=0x00000000: register data mismatch; r1 expected 0x0000000a, got 0x0000000b
-</failure><properties><property name="cocotb" value="True" /><property name="random_seed" value="1796404796" /><property name="file" value="/mnt/d/rtl project/03_RTL_VERIFICATION/cocotb_cpu/test_cpu_cocotb.py" /><property name="line" value="196" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="0.0" /><property name="sim_time_stop" value="76.0" /><property name="sim_time_duration" value="76.0" /><property name="sim_time_ratio" value="99891.4337839773" /></properties><system-err>Test failed with COCOTB_RANDOM_SEED=1796404796
+</failure><properties><property name="cocotb" value="True" /><property name="random_seed" value="1796408066" /><property name="file" value="/mnt/d/rtl project/03_RTL_VERIFICATION/cocotb_cpu/test_cpu_cocotb.py" /><property name="line" value="200" /><property name="sim_time_unit" value="ns" /><property name="sim_time_start" value="0.0" /><property name="sim_time_stop" value="76.0" /><property name="sim_time_duration" value="76.0" /><property name="sim_time_ratio" value="125254.42304963092" /></properties><system-err>Test failed with COCOTB_RANDOM_SEED=1796408066
 </system-err></testcase></testsuite></testsuites>

@@ -604,6 +604,6 @@ Found and reported 0 problems.
      $shiftx                         1
      $sub                            2
 
-End of script. Logfile hash: b4339d9ce0, CPU: user 0.05s system 0.02s, MEM: 15.00 MB peak
+End of script. Logfile hash: b4339d9ce0, CPU: user 0.04s system 0.01s, MEM: 15.25 MB peak
 Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
-Time spent: 22% 5x opt_expr (0 sec), 14% 3x opt_clean (0 sec), ...
+Time spent: 23% 5x opt_expr (0 sec), 15% 3x opt_clean (0 sec), ...

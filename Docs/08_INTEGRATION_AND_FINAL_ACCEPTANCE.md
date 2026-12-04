@@ -68,7 +68,7 @@ The program is valid only if the CPU's implemented instruction subset can expres
 | UART | CPU/APB serial decode | Pass; transmitted frame is `0xA6` in the integrated demo |
 | Timer | CPU/APB expiry and status checks | Pass; IRQ/status asserted and read by CPU |
 | Verification | pytest, Cocotb, SV and fault-injection runs | Pass; injected fault fails, clean recovery passes |
-| Assertions | Cocotb/Python and SV testbench checks | Pass; no standalone SVA/formal suite is claimed |
+| Assertions | Native procedural SVA plus Cocotb/Python and SV testbench checks | Pass; no formal property suite is claimed |
 | Coverage | JSON scenario counters | Pass; definitions are described in the register |
 | Synthesis | CPU and APB Yosys logs | Pass; generic counts only |
 | Integrated lint | Verilator `--Wall` | Pass; `04_INTEGRATED_SOC/build/verilator_lint.log` |
@@ -110,5 +110,5 @@ known PC. The integration test passes and saves a VCD and transcript in
 - Integrated test summary: Pass; 8 stores, GPIO readback 42, timer status/IRQ, UART `0xA6`
 - Synthesis summary: CPU 419 generic cells; APB 189 generic cells; no technology mapping
 - Open defects: None known
-- Known limitations: No CPU interrupt handling, no standalone SVA/formal suite, bounded ISA/APB profiles, generic synthesis only
+- Known limitations: No CPU interrupt handling, no formal property suite or native covergroups under Icarus, bounded ISA/APB profiles, generic synthesis only
 - Final reviewer notes:

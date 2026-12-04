@@ -6,7 +6,11 @@ import cocotb
 from cocotb.triggers import Timer
 
 from model.mips_reference import MipsReferenceModel
-from tests.programs import directed_program, seeded_arithmetic_program
+from tests.programs import (
+    comprehensive_instruction_program,
+    directed_program,
+    seeded_arithmetic_program,
+)
 
 REGRESSION_RESULTS = {}
 
@@ -227,3 +231,22 @@ async def seeded_arithmetic_scoreboard(dut):
         )
         coverage_file.write("\n")
     dut._log.info("Seeded scoreboard summaries: %s", results)
+
+
+@cocotb.test()
+async def comprehensive_instruction_scoreboard(dut):
+    program, final_pc = comprehensive_instruction_program()
+    result = await run_scoreboarded_program(
+        dut, program, final_pc, seed=0xC0DE, maximum_wait=2
+    )
+    assert result["ADDU"] == 1
+    assert result["SUBU"] == 1
+    assert result["NOR"] == 1
+    assert result["SLT"] == 1
+    assert result["SLL"] == 1
+    assert result["SRL"] == 1
+    assert result["SRA"] == 1
+    assert result["SLTI"] == 1
+    assert result["XORI"] == 1
+    assert result["JAL"] == 1
+    assert result["JR"] == 1

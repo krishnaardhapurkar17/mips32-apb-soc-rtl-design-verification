@@ -8,6 +8,7 @@ APB_RTL_DIR := $(PROJECT_ROOT)/02_AMBA_APB_SOC/rtl
 SIM_BUILD ?= $(VERIF_ROOT)/build/cocotb_apb
 COCOTB_RESULTS_FILE ?= $(VERIF_ROOT)/results/apb_results.xml
 VERILOG_SOURCES := \
+  $(APB_RTL_DIR)/apb_assertions.sv \
   $(APB_RTL_DIR)/apb_gpio.sv \
   $(APB_RTL_DIR)/apb_timer.sv \
   $(APB_RTL_DIR)/apb_uart_tx.sv \

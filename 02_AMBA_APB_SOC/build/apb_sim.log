@@ -1,6 +1,6 @@
 VCD info: dumpfile build/apb_soc_wait2.vcd opened for output.
 PASS: 31 APB transactions; 62 wait cycles; GPIO, UART, one-shot/periodic timer, error, reset
-tb/tb_apb_soc.sv:275: $finish called at 2540000 (1ps)
+tb/tb_apb_soc.sv:287: $finish called at 2540000 (1ps)
 VCD info: dumpfile build/apb_soc_zero_wait.vcd opened for output.
 PASS: 31 APB transactions; 0 wait cycles; GPIO, UART, one-shot/periodic timer, error, reset
-tb/tb_apb_soc.sv:275: $finish called at 1940000 (1ps)
+tb/tb_apb_soc.sv:287: $finish called at 1940000 (1ps)

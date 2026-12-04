@@ -41,6 +41,18 @@ module tb_apb_soc #(
         .UART_DEFAULT_BAUD_DIVISOR(32'd434)
     ) dut (.*);
 
+    apb_assertions apb_assert_bind (
+        .PCLK(PCLK),
+        .PRESETn(PRESETn),
+        .PSEL(PSEL),
+        .PENABLE(PENABLE),
+        .PWRITE(PWRITE),
+        .PADDR(PADDR),
+        .PWDATA(PWDATA),
+        .PREADY(PREADY),
+        .PSLVERR(PSLVERR)
+    );
+
     task automatic apb_transfer(
         input logic        write_transfer,
         input logic [31:0] address,

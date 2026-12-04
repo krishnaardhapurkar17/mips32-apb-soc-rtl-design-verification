@@ -71,6 +71,17 @@ module tb_mips32_cpu;
         .debug_branch_flush_o(debug_branch_flush)
     );
 
+    mips32_assertions cpu_assert_bind (
+        .PCLK(PCLK),
+        .PRESETn(PRESETn),
+        .commit_pc_o(commit_pc),
+        .commit_valid_o(commit_valid),
+        .commit_register_write_o(commit_register_write),
+        .commit_register_o(commit_register),
+        .commit_memory_write_o(commit_memory_write),
+        .commit_memory_address_o(commit_memory_address[1:0])
+    );
+
     always @(posedge PCLK) begin
         if (PRESETn && dmem_valid && dmem_ready && dmem_write &&
             !dmem_error)

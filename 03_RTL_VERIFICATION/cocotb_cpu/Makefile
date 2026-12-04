@@ -9,6 +9,7 @@ SIM_BUILD ?= $(VERIF_ROOT)/build/cocotb_cpu
 COCOTB_RESULTS_FILE ?= $(VERIF_ROOT)/results/cpu_results.xml
 VERILOG_SOURCES := \
   $(CPU_RTL_DIR)/mips32_alu.sv \
+  $(CPU_RTL_DIR)/mips32_assertions.sv \
   $(CPU_RTL_DIR)/mips32_decoder.sv \
   $(CPU_RTL_DIR)/mips32_regfile.sv \
   $(CPU_RTL_DIR)/mips32_cpu.sv

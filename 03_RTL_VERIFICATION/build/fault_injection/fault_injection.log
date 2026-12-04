@@ -1,7 +1,7 @@
 make[1]: Entering directory '/mnt/d/rtl project/03_RTL_VERIFICATION/cocotb_cpu'
 rm -f ../results/fault_injection_results.xml
 mkdir -p ../build/fault_injection/sim
-/usr/bin/iverilog -o ../build/fault_injection/sim/sim.vvp -s mips32_cpu -g2012 -g2012 -f ../build/fault_injection/sim/cmds.f  ../build/fault_injection/rtl/mips32_alu.sv ../build/fault_injection/rtl/mips32_decoder.sv ../build/fault_injection/rtl/mips32_regfile.sv ../build/fault_injection/rtl/mips32_cpu.sv
+/usr/bin/iverilog -o ../build/fault_injection/sim/sim.vvp -s mips32_cpu -g2012 -g2012 -f ../build/fault_injection/sim/cmds.f  ../build/fault_injection/rtl/mips32_alu.sv ../build/fault_injection/rtl/mips32_assertions.sv ../build/fault_injection/rtl/mips32_decoder.sv ../build/fault_injection/rtl/mips32_regfile.sv ../build/fault_injection/rtl/mips32_cpu.sv
 rm -f ../results/fault_injection_results.xml
 COCOTB_TEST_MODULES=test_cpu_cocotb COCOTB_TESTCASE= COCOTB_TEST_FILTER=directed_architectural_scoreboard COCOTB_TOPLEVEL=mips32_cpu TOPLEVEL_LANG=verilog       \
 	 /usr/bin/vvp -m /home/krishna/rtl_portfolio_venv/lib/python3.14/site-packages/cocotb/libs/libcocotbvpi_icarus.so   ../build/fault_injection/sim/sim.vvp   
@@ -9,21 +9,21 @@ COCOTB_TEST_MODULES=test_cpu_cocotb COCOTB_TESTCASE= COCOTB_TEST_FILTER=directed
      -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/krishna/rtl_portfolio_venv/lib/python3.14/site-packages/cocotb/simulator.cpython-314-x86_64-linux-gnu.so'
      -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.14.0 interpreter at /home/krishna/rtl_portfolio_venv/bin/python3
      -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
-     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1796404796
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1796408066
      0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/krishna/rtl_portfolio_venv/lib/python3.14/site-packages/cocotb
      0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
      0.00ns INFO     cocotb.regression                  Running tests
      0.00ns INFO     cocotb.regression                  running test_cpu_cocotb.directed_architectural_scoreboard (1/1)
     76.00ns WARNING  cocotb.regression                  test_cpu_cocotb.directed_architectural_scoreboard failed
                                                         Traceback (most recent call last):
-                                                          File "/mnt/d/rtl project/03_RTL_VERIFICATION/cocotb_cpu/test_cpu_cocotb.py", line 199, in directed_architectural_scoreboard
+                                                          File "/mnt/d/rtl project/03_RTL_VERIFICATION/cocotb_cpu/test_cpu_cocotb.py", line 203, in directed_architectural_scoreboard
                                                             result = await run_scoreboarded_program(
                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                                                                 dut, program, final_pc, seed=0xC0FFEE, maximum_wait=3
                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
                                                             )
                                                             ^
-                                                          File "/mnt/d/rtl project/03_RTL_VERIFICATION/cocotb_cpu/test_cpu_cocotb.py", line 139, in run_scoreboarded_program
+                                                          File "/mnt/d/rtl project/03_RTL_VERIFICATION/cocotb_cpu/test_cpu_cocotb.py", line 143, in run_scoreboarded_program
                                                             raise AssertionError(
                                                             ...<3 lines>...
                                                             )
@@ -31,9 +31,9 @@ COCOTB_TEST_MODULES=test_cpu_cocotb COCOTB_TESTCASE= COCOTB_TEST_FILTER=directed
     76.00ns INFO     cocotb.regression                  ***********************************************************************************************************
                                                         ** TEST                                               STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
                                                         ***********************************************************************************************************
-                                                        ** test_cpu_cocotb.directed_architectural_scoreboard   FAIL          76.00           0.00      99891.43  **
+                                                        ** test_cpu_cocotb.directed_architectural_scoreboard   FAIL          76.00           0.00     125254.42  **
                                                         ***********************************************************************************************************
-                                                        ** TESTS=1 PASS=0 FAIL=1 SKIP=0                                      76.00           0.00      16835.95  **
+                                                        ** TESTS=1 PASS=0 FAIL=1 SKIP=0                                      76.00           0.00      20774.67  **
                                                         ***********************************************************************************************************
 make[1]: *** [/home/krishna/rtl_portfolio_venv/lib/python3.14/site-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:69: ../results/fault_injection_results.xml] Error 1
 make[1]: Leaving directory '/mnt/d/rtl project/03_RTL_VERIFICATION/cocotb_cpu'

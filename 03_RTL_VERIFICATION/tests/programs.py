@@ -14,6 +14,10 @@ def encode_i(opcode: int, rs: int, rt: int, immediate: int) -> int:
     )
 
 
+def encode_j(opcode: int, address: int) -> int:
+    return (opcode << 26) | ((address >> 2) & 0x03FF_FFFF)
+
+
 def directed_program() -> tuple[dict[int, int], int]:
     words = [
         encode_i(0x08, 0, 1, 10),
@@ -37,6 +41,32 @@ def directed_program() -> tuple[dict[int, int], int]:
         encode_i(0x04, 13, 13, 1),
         encode_i(0x08, 0, 14, 999),
         encode_i(0x08, 0, 14, 88),
+    ]
+    return {index * 4: instruction for index, instruction in enumerate(words)}, (len(words) - 1) * 4
+
+
+def comprehensive_instruction_program() -> tuple[dict[int, int], int]:
+    words = [
+        encode_i(0x08, 0, 1, -1),
+        encode_i(0x08, 0, 2, 2),
+        encode_r(1, 2, 3, 0x21),
+        encode_r(1, 2, 4, 0x23),
+        encode_r(1, 2, 5, 0x27),
+        encode_r(1, 2, 6, 0x2A),
+        encode_r(0, 2, 7, 0x00),
+        encode_r(0, 2, 8, 0x02),
+        encode_r(0, 1, 9, 0x03),
+        encode_i(0x0A, 1, 10, 0),
+        encode_i(0x0E, 1, 11, 0x00FF),
+        encode_j(0x03, 56),
+        encode_j(0x02, 64),
+        encode_j(0x02, 64),
+        encode_i(0x08, 0, 12, 77),
+        encode_r(31, 0, 0, 0x08),
+        encode_i(0x08, 0, 13, 123),
+        encode_r(13, 13, 14, 0x20),
+        encode_i(0x04, 13, 14, 1),
+        encode_i(0x08, 0, 15, 88),
     ]
     return {index * 4: instruction for index, instruction in enumerate(words)}, (len(words) - 1) * 4
 

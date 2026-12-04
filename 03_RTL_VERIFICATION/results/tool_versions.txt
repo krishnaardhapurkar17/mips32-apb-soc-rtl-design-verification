@@ -1,0 +1,6 @@
+Platform: Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.43
+iverilog: Icarus Verilog version 12.0 (stable) ()
+verilator: Verilator 5.032 2025-01-01 rev (Debian 5.032-1)
+yosys: Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+python3: Python 3.14.4
+cocotb: 2.1.0

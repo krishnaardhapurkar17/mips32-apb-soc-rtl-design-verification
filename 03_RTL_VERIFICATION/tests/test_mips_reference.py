@@ -1,7 +1,12 @@
 import pytest
 
 from model.mips_reference import MipsReferenceModel
-from tests.programs import directed_program, encode_i, encode_r
+from tests.programs import (
+    comprehensive_instruction_program,
+    directed_program,
+    encode_i,
+    encode_r,
+)
 
 
 def test_reference_model_program_results():
@@ -54,3 +59,21 @@ def test_reference_model_add_sub_encodings_are_independent():
     for _ in range(4):
         model.step(program, {})
     assert model.registers[3:5] == [25, 21]
+
+
+def test_comprehensive_instruction_reference_model():
+    program, final_pc = comprehensive_instruction_program()
+    model = MipsReferenceModel()
+    memory = {}
+    for _ in range(40):
+        commit = model.step(program, memory)
+        if commit.pc == final_pc:
+            break
+    else:
+        pytest.fail("comprehensive program did not reach final PC")
+
+    for name in (
+        "ADDU", "SUBU", "NOR", "SLT", "SLL", "SRL", "SRA",
+        "SLTI", "XORI", "J", "JAL", "JR",
+    ):
+        assert model.coverage[name] > 0

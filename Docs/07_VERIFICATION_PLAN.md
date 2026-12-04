@@ -197,7 +197,9 @@ The shared environment is implemented in `03_RTL_VERIFICATION/` and run with
   passing run of the unmodified CPU.
 
 The checks are Python/Cocotb assertions and SystemVerilog testbench checks;
-there is no standalone SVA property suite or formal proof. Coverage JSON
+native procedural SystemVerilog assertions are instantiated in standalone CPU/APB testbenches.
+There is no formal property suite or SystemVerilog covergroup implementation in Icarus.
+Coverage JSON
 contains scenario counters, not a percentage or proof of correctness.
 
 Reproducible CPU program seeds are `0x1234`, `0x5EED`, and `0xC0FFEE`; the

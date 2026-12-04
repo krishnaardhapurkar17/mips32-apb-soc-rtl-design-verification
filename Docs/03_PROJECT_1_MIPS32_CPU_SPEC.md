@@ -96,7 +96,7 @@ Select only instructions fully implemented and tested.
 | BNE | I, opcode `0x05` | Yes | CPU-BR-002 |
 | NOP | `SLL $zero,$zero,0` encoding | Yes | CPU-CTRL-001 |
 
-NOR, SLT, shifts other than the all-zero NOP encoding, jumps, byte/halfword operations, and coprocessor instructions are unsupported and halt with exception code 2.
+Unsupported instructions include byte/halfword operations and coprocessor instructions. The implemented portfolio subset is ADD, ADDU, SUB, SUBU, AND, OR, XOR, NOR, SLT, SLL, SRL, SRA, JR, ADDI, SLTI, ANDI, ORI, XORI, LW, SW, BEQ, BNE, J, and JAL.
 
 ## 5. Register-file requirements
 

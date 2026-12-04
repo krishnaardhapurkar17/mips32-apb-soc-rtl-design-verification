@@ -139,7 +139,8 @@
 - [x] Cocotb CPU/APB driver and monitor transaction layers implemented
 - [x] Architectural and peripheral scoreboards implemented
 - [x] Seeded randomized CPU programs and APB register traffic implemented
-- [x] Python/Cocotb protocol and scoreboard assertions implemented (no standalone SVA suite)
+- [x] Procedural native SystemVerilog assertions for CPU/APB testbenches implemented
+- [x] Python/Cocotb protocol and scoreboard assertions implemented
 - [x] Functional scenario counters implemented
 - [x] Negative/failure-injection test demonstrates checker sensitivity
 - [x] Regression runner implemented (`make regression`)
