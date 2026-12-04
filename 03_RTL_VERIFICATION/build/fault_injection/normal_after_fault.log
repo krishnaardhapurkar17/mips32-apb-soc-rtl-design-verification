@@ -1,0 +1,24 @@
+make[1]: Entering directory '/mnt/d/rtl project/03_RTL_VERIFICATION/cocotb_cpu'
+rm -f ../results/fault_recovery_results.xml
+rm -f ../results/fault_recovery_results.xml
+COCOTB_TEST_MODULES=test_cpu_cocotb COCOTB_TESTCASE= COCOTB_TEST_FILTER=directed_architectural_scoreboard COCOTB_TOPLEVEL=mips32_cpu TOPLEVEL_LANG=verilog       \
+	 /usr/bin/vvp -m /home/krishna/rtl_portfolio_venv/lib/python3.14/site-packages/cocotb/libs/libcocotbvpi_icarus.so   ../build/cocotb_cpu/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.14.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/krishna/rtl_portfolio_venv/lib/python3.14/site-packages/cocotb/simulator.cpython-314-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.14.0 interpreter at /home/krishna/rtl_portfolio_venv/bin/python3
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1796404798
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/krishna/rtl_portfolio_venv/lib/python3.14/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_cpu_cocotb.directed_architectural_scoreboard (1/1)
+   351.00ns INFO     cocotb.mips32_cpu                  Directed scoreboard summary: {'seed': 12648430, 'retired': 19, 'data_transactions': 2, 'data_wait_cycles': 4, 'load_use_stalls': 1, 'branch_flushes': 2, 'ADDI': 5, 'ADD': 3, 'SUB': 1, 'AND': 1, 'OR': 1, 'XOR': 1, 'ANDI': 1, 'ORI': 1, 'SW': 1, 'LW': 1, 'BEQ_NOT_TAKEN': 1, 'BNE_TAKEN': 1, 'BEQ_TAKEN': 1}
+   351.00ns INFO     cocotb.regression                  test_cpu_cocotb.directed_architectural_scoreboard passed
+   351.00ns INFO     cocotb.regression                  ***********************************************************************************************************
+                                                        ** TEST                                               STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ***********************************************************************************************************
+                                                        ** test_cpu_cocotb.directed_architectural_scoreboard   PASS         351.00           0.01      62972.37  **
+                                                        ***********************************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0                                     351.00           0.01      57016.76  **
+                                                        ***********************************************************************************************************
+make[1]: Leaving directory '/mnt/d/rtl project/03_RTL_VERIFICATION/cocotb_cpu'

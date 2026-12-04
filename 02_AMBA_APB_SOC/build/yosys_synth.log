@@ -1,0 +1,609 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2025  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+
+-- Running command `read_verilog -sv rtl/apb_gpio.sv rtl/apb_soc.sv rtl/apb_timer.sv rtl/apb_uart_tx.sv; hierarchy -top apb_soc; proc; opt; check; stat' --
+
+1. Executing Verilog-2005 frontend: rtl/apb_gpio.sv
+Parsing SystemVerilog input from `rtl/apb_gpio.sv' to AST representation.
+Generating RTLIL representation for module `\apb_gpio'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/apb_soc.sv
+Parsing SystemVerilog input from `rtl/apb_soc.sv' to AST representation.
+Generating RTLIL representation for module `\apb_soc'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: rtl/apb_timer.sv
+Parsing SystemVerilog input from `rtl/apb_timer.sv' to AST representation.
+Generating RTLIL representation for module `\apb_timer'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: rtl/apb_uart_tx.sv
+Parsing SystemVerilog input from `rtl/apb_uart_tx.sv' to AST representation.
+Generating RTLIL representation for module `\apb_uart_tx'.
+Successfully finished Verilog frontend.
+
+5. Executing HIERARCHY pass (managing design hierarchy).
+
+5.1. Analyzing design hierarchy..
+Top module:  \apb_soc
+Used module:     \apb_timer
+Used module:     \apb_uart_tx
+Used module:     \apb_gpio
+Parameter \DEFAULT_BAUD_DIVISOR = 434
+
+5.2. Executing AST frontend in derive mode using pre-parsed AST for module `\apb_uart_tx'.
+Parameter \DEFAULT_BAUD_DIVISOR = 434
+Generating RTLIL representation for module `$paramod\apb_uart_tx\DEFAULT_BAUD_DIVISOR=32'00000000000000000000000110110010'.
+
+5.3. Analyzing design hierarchy..
+Top module:  \apb_soc
+Used module:     \apb_timer
+Used module:     $paramod\apb_uart_tx\DEFAULT_BAUD_DIVISOR=32'00000000000000000000000110110010
+Used module:     \apb_gpio
+
+5.4. Analyzing design hierarchy..
+Top module:  \apb_soc
+Used module:     \apb_timer
+Used module:     $paramod\apb_uart_tx\DEFAULT_BAUD_DIVISOR=32'00000000000000000000000110110010
+Used module:     \apb_gpio
+Removing unused module `\apb_uart_tx'.
+Removed 1 unused modules.
+
+6. Executing PROC pass (convert processes to netlists).
+
+6.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+6.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed 1 dead cases from process $proc$rtl/apb_uart_tx.sv:77$112 in module $paramod\apb_uart_tx\DEFAULT_BAUD_DIVISOR=32'00000000000000000000000110110010.
+Marked 6 switch rules as full_case in process $proc$rtl/apb_uart_tx.sv:77$112 in module $paramod\apb_uart_tx\DEFAULT_BAUD_DIVISOR=32'00000000000000000000000110110010.
+Marked 7 switch rules as full_case in process $proc$rtl/apb_uart_tx.sv:0$99 in module $paramod\apb_uart_tx\DEFAULT_BAUD_DIVISOR=32'00000000000000000000000110110010.
+Marked 3 switch rules as full_case in process $proc$rtl/apb_timer.sv:50$43 in module apb_timer.
+Marked 5 switch rules as full_case in process $proc$rtl/apb_timer.sv:0$38 in module apb_timer.
+Marked 2 switch rules as full_case in process $proc$rtl/apb_soc.sv:143$27 in module apb_soc.
+Marked 3 switch rules as full_case in process $proc$rtl/apb_soc.sv:0$26 in module apb_soc.
+Marked 1 switch rules as full_case in process $proc$rtl/apb_gpio.sv:49$9 in module apb_gpio.
+Marked 4 switch rules as full_case in process $proc$rtl/apb_gpio.sv:0$5 in module apb_gpio.
+Removed a total of 1 dead cases.
+
+6.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 2 redundant assignments.
+Promoted 13 assignments to connections.
+
+6.4. Executing PROC_INIT pass (extract init attributes).
+
+6.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \PRESETn in `$paramod\apb_uart_tx\DEFAULT_BAUD_DIVISOR=32'00000000000000000000000110110010.$proc$rtl/apb_uart_tx.sv:77$112'.
+Found async reset \PRESETn in `\apb_timer.$proc$rtl/apb_timer.sv:50$43'.
+Found async reset \PRESETn in `\apb_gpio.$proc$rtl/apb_gpio.sv:49$9'.
+
+6.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~38 debug messages>
+
+6.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `$paramod\apb_uart_tx\DEFAULT_BAUD_DIVISOR=32'00000000000000000000000110110010.$proc$rtl/apb_uart_tx.sv:77$112'.
+     1/7: $0\enabled[0:0]
+     2/7: $0\baud_count[31:0]
+     3/7: $0\baud_divisor[31:0]
+     4/7: $0\bit_index[2:0]
+     5/7: $0\shift_reg[7:0]
+     6/7: $0\state[1:0]
+     7/7: $0\uart_tx_o[0:0]
+Creating decoders for process `$paramod\apb_uart_tx\DEFAULT_BAUD_DIVISOR=32'00000000000000000000000110110010.$proc$rtl/apb_uart_tx.sv:0$99'.
+     1/11: $7\write_error[0:0]
+     2/11: $2\PRDATA[31:0] [31:2]
+     3/11: $2\PRDATA[31:0] [1]
+     4/11: $5\write_error[0:0]
+     5/11: $2\PRDATA[31:0] [0]
+     6/11: $6\write_error[0:0]
+     7/11: $3\write_error[0:0]
+     8/11: $2\write_error[0:0]
+     9/11: $4\write_error[0:0]
+    10/11: $1\write_error[0:0]
+    11/11: $1\PRDATA[31:0]
+Creating decoders for process `\apb_timer.$proc$rtl/apb_timer.sv:50$43'.
+     1/5: $0\control_reg[1:0] [1]
+     2/5: $0\control_reg[1:0] [0]
+     3/5: $0\expiry_flag[0:0]
+     4/5: $0\compare_reg[31:0]
+     5/5: $0\count_reg[31:0]
+Creating decoders for process `\apb_timer.$proc$rtl/apb_timer.sv:0$38'.
+     1/7: $5\PSLVERR[0:0]
+     2/7: $4\PSLVERR[0:0]
+     3/7: $3\PSLVERR[0:0]
+     4/7: $2\PSLVERR[0:0]
+     5/7: $2\PRDATA[31:0]
+     6/7: $1\PSLVERR[0:0]
+     7/7: $1\PRDATA[31:0]
+Creating decoders for process `\apb_soc.$proc$rtl/apb_soc.sv:143$27'.
+     1/5: $2\PSLVERR[0:0]
+     2/5: $2\PRDATA[31:0]
+     3/5: $1\PSLVERR[0:0]
+     4/5: $1\PRDATA[31:0]
+     5/5: $1\PREADY[0:0]
+Creating decoders for process `\apb_soc.$proc$rtl/apb_soc.sv:0$26'.
+     1/9: $3\selected_pslverr[0:0]
+     2/9: $3\selected_pready[0:0]
+     3/9: $3\selected_prdata[31:0]
+     4/9: $2\selected_pslverr[0:0]
+     5/9: $2\selected_pready[0:0]
+     6/9: $2\selected_prdata[31:0]
+     7/9: $1\selected_pslverr[0:0]
+     8/9: $1\selected_pready[0:0]
+     9/9: $1\selected_prdata[31:0]
+Creating decoders for process `\apb_gpio.$proc$rtl/apb_gpio.sv:49$9'.
+     1/4: $0\input_sync2[31:0]
+     2/4: $0\input_sync1[31:0]
+     3/4: $0\direction_reg[31:0]
+     4/4: $0\data_reg[31:0]
+Creating decoders for process `\apb_gpio.$proc$rtl/apb_gpio.sv:0$5'.
+     1/6: $4\PSLVERR[0:0]
+     2/6: $3\PSLVERR[0:0]
+     3/6: $2\PRDATA[31:0]
+     4/6: $2\PSLVERR[0:0]
+     5/6: $1\PSLVERR[0:0]
+     6/6: $1\PRDATA[31:0]
+
+6.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `$paramod\apb_uart_tx\DEFAULT_BAUD_DIVISOR=32'00000000000000000000000110110010.\PRDATA' from process `$paramod\apb_uart_tx\DEFAULT_BAUD_DIVISOR=32'00000000000000000000000110110010.$proc$rtl/apb_uart_tx.sv:0$99'.
+No latch inferred for signal `$paramod\apb_uart_tx\DEFAULT_BAUD_DIVISOR=32'00000000000000000000000110110010.\PSLVERR' from process `$paramod\apb_uart_tx\DEFAULT_BAUD_DIVISOR=32'00000000000000000000000110110010.$proc$rtl/apb_uart_tx.sv:0$99'.
+No latch inferred for signal `$paramod\apb_uart_tx\DEFAULT_BAUD_DIVISOR=32'00000000000000000000000110110010.\write_error' from process `$paramod\apb_uart_tx\DEFAULT_BAUD_DIVISOR=32'00000000000000000000000110110010.$proc$rtl/apb_uart_tx.sv:0$99'.
+No latch inferred for signal `\apb_timer.\PRDATA' from process `\apb_timer.$proc$rtl/apb_timer.sv:0$38'.
+No latch inferred for signal `\apb_timer.\PSLVERR' from process `\apb_timer.$proc$rtl/apb_timer.sv:0$38'.
+No latch inferred for signal `\apb_soc.\PRDATA' from process `\apb_soc.$proc$rtl/apb_soc.sv:143$27'.
+No latch inferred for signal `\apb_soc.\PSLVERR' from process `\apb_soc.$proc$rtl/apb_soc.sv:143$27'.
+No latch inferred for signal `\apb_soc.\PREADY' from process `\apb_soc.$proc$rtl/apb_soc.sv:143$27'.
+No latch inferred for signal `\apb_soc.\selected_prdata' from process `\apb_soc.$proc$rtl/apb_soc.sv:0$26'.
+No latch inferred for signal `\apb_soc.\selected_pready' from process `\apb_soc.$proc$rtl/apb_soc.sv:0$26'.
+No latch inferred for signal `\apb_soc.\selected_pslverr' from process `\apb_soc.$proc$rtl/apb_soc.sv:0$26'.
+No latch inferred for signal `\apb_gpio.\PRDATA' from process `\apb_gpio.$proc$rtl/apb_gpio.sv:0$5'.
+No latch inferred for signal `\apb_gpio.\PSLVERR' from process `\apb_gpio.$proc$rtl/apb_gpio.sv:0$5'.
+
+6.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `$paramod\apb_uart_tx\DEFAULT_BAUD_DIVISOR=32'00000000000000000000000110110010.\uart_tx_o' using process `$paramod\apb_uart_tx\DEFAULT_BAUD_DIVISOR=32'00000000000000000000000110110010.$proc$rtl/apb_uart_tx.sv:77$112'.
+  created $adff cell `$procdff$539' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\apb_uart_tx\DEFAULT_BAUD_DIVISOR=32'00000000000000000000000110110010.\state' using process `$paramod\apb_uart_tx\DEFAULT_BAUD_DIVISOR=32'00000000000000000000000110110010.$proc$rtl/apb_uart_tx.sv:77$112'.
+  created $adff cell `$procdff$544' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\apb_uart_tx\DEFAULT_BAUD_DIVISOR=32'00000000000000000000000110110010.\shift_reg' using process `$paramod\apb_uart_tx\DEFAULT_BAUD_DIVISOR=32'00000000000000000000000110110010.$proc$rtl/apb_uart_tx.sv:77$112'.
+  created $adff cell `$procdff$549' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\apb_uart_tx\DEFAULT_BAUD_DIVISOR=32'00000000000000000000000110110010.\bit_index' using process `$paramod\apb_uart_tx\DEFAULT_BAUD_DIVISOR=32'00000000000000000000000110110010.$proc$rtl/apb_uart_tx.sv:77$112'.
+  created $adff cell `$procdff$554' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\apb_uart_tx\DEFAULT_BAUD_DIVISOR=32'00000000000000000000000110110010.\baud_divisor' using process `$paramod\apb_uart_tx\DEFAULT_BAUD_DIVISOR=32'00000000000000000000000110110010.$proc$rtl/apb_uart_tx.sv:77$112'.
+  created $adff cell `$procdff$559' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\apb_uart_tx\DEFAULT_BAUD_DIVISOR=32'00000000000000000000000110110010.\baud_count' using process `$paramod\apb_uart_tx\DEFAULT_BAUD_DIVISOR=32'00000000000000000000000110110010.$proc$rtl/apb_uart_tx.sv:77$112'.
+  created $adff cell `$procdff$564' with positive edge clock and positive level reset.
+Creating register for signal `$paramod\apb_uart_tx\DEFAULT_BAUD_DIVISOR=32'00000000000000000000000110110010.\enabled' using process `$paramod\apb_uart_tx\DEFAULT_BAUD_DIVISOR=32'00000000000000000000000110110010.$proc$rtl/apb_uart_tx.sv:77$112'.
+  created $adff cell `$procdff$569' with positive edge clock and positive level reset.
+Creating register for signal `\apb_timer.\count_reg' using process `\apb_timer.$proc$rtl/apb_timer.sv:50$43'.
+  created $adff cell `$procdff$574' with positive edge clock and positive level reset.
+Creating register for signal `\apb_timer.\compare_reg' using process `\apb_timer.$proc$rtl/apb_timer.sv:50$43'.
+  created $adff cell `$procdff$579' with positive edge clock and positive level reset.
+Creating register for signal `\apb_timer.\control_reg' using process `\apb_timer.$proc$rtl/apb_timer.sv:50$43'.
+  created $adff cell `$procdff$584' with positive edge clock and positive level reset.
+Creating register for signal `\apb_timer.\expiry_flag' using process `\apb_timer.$proc$rtl/apb_timer.sv:50$43'.
+  created $adff cell `$procdff$589' with positive edge clock and positive level reset.
+Creating register for signal `\apb_gpio.\data_reg' using process `\apb_gpio.$proc$rtl/apb_gpio.sv:49$9'.
+  created $adff cell `$procdff$594' with positive edge clock and positive level reset.
+Creating register for signal `\apb_gpio.\direction_reg' using process `\apb_gpio.$proc$rtl/apb_gpio.sv:49$9'.
+  created $adff cell `$procdff$599' with positive edge clock and positive level reset.
+Creating register for signal `\apb_gpio.\input_sync1' using process `\apb_gpio.$proc$rtl/apb_gpio.sv:49$9'.
+  created $adff cell `$procdff$604' with positive edge clock and positive level reset.
+Creating register for signal `\apb_gpio.\input_sync2' using process `\apb_gpio.$proc$rtl/apb_gpio.sv:49$9'.
+  created $adff cell `$procdff$609' with positive edge clock and positive level reset.
+
+6.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+6.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 8 empty switches in `$paramod\apb_uart_tx\DEFAULT_BAUD_DIVISOR=32'00000000000000000000000110110010.$proc$rtl/apb_uart_tx.sv:77$112'.
+Removing empty process `$paramod\apb_uart_tx\DEFAULT_BAUD_DIVISOR=32'00000000000000000000000110110010.$proc$rtl/apb_uart_tx.sv:77$112'.
+Found and cleaned up 7 empty switches in `$paramod\apb_uart_tx\DEFAULT_BAUD_DIVISOR=32'00000000000000000000000110110010.$proc$rtl/apb_uart_tx.sv:0$99'.
+Removing empty process `$paramod\apb_uart_tx\DEFAULT_BAUD_DIVISOR=32'00000000000000000000000110110010.$proc$rtl/apb_uart_tx.sv:0$99'.
+Found and cleaned up 7 empty switches in `\apb_timer.$proc$rtl/apb_timer.sv:50$43'.
+Removing empty process `apb_timer.$proc$rtl/apb_timer.sv:50$43'.
+Found and cleaned up 5 empty switches in `\apb_timer.$proc$rtl/apb_timer.sv:0$38'.
+Removing empty process `apb_timer.$proc$rtl/apb_timer.sv:0$38'.
+Found and cleaned up 2 empty switches in `\apb_soc.$proc$rtl/apb_soc.sv:143$27'.
+Removing empty process `apb_soc.$proc$rtl/apb_soc.sv:143$27'.
+Found and cleaned up 3 empty switches in `\apb_soc.$proc$rtl/apb_soc.sv:0$26'.
+Removing empty process `apb_soc.$proc$rtl/apb_soc.sv:0$26'.
+Found and cleaned up 2 empty switches in `\apb_gpio.$proc$rtl/apb_gpio.sv:49$9'.
+Removing empty process `apb_gpio.$proc$rtl/apb_gpio.sv:49$9'.
+Found and cleaned up 4 empty switches in `\apb_gpio.$proc$rtl/apb_gpio.sv:0$5'.
+Removing empty process `apb_gpio.$proc$rtl/apb_gpio.sv:0$5'.
+Cleaned up 38 empty switches.
+
+6.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\apb_uart_tx\DEFAULT_BAUD_DIVISOR=32'00000000000000000000000110110010.
+<suppressed ~29 debug messages>
+Optimizing module apb_timer.
+<suppressed ~12 debug messages>
+Optimizing module apb_soc.
+<suppressed ~6 debug messages>
+Optimizing module apb_gpio.
+<suppressed ~12 debug messages>
+
+7. Executing OPT pass (performing simple optimizations).
+
+7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\apb_uart_tx\DEFAULT_BAUD_DIVISOR=32'00000000000000000000000110110010.
+Optimizing module apb_timer.
+Optimizing module apb_soc.
+Optimizing module apb_gpio.
+
+7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\apb_uart_tx\DEFAULT_BAUD_DIVISOR=32'00000000000000000000000110110010'.
+<suppressed ~132 debug messages>
+Finding identical cells in module `\apb_timer'.
+<suppressed ~63 debug messages>
+Finding identical cells in module `\apb_soc'.
+<suppressed ~6 debug messages>
+Finding identical cells in module `\apb_gpio'.
+<suppressed ~36 debug messages>
+Removed a total of 79 cells.
+
+7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\apb_uart_tx\DEFAULT_BAUD_DIVISOR=32'00000000000000000000000110110010..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$236.
+    dead port 2/2 on $mux $procmux$229.
+    dead port 2/2 on $mux $procmux$223.
+    dead port 2/2 on $mux $procmux$300.
+    dead port 2/2 on $mux $procmux$298.
+    dead port 1/5 on $pmux $procmux$218.
+    dead port 2/5 on $pmux $procmux$218.
+    dead port 3/5 on $pmux $procmux$218.
+    dead port 4/5 on $pmux $procmux$218.
+    dead port 1/2 on $mux $procmux$296.
+    dead port 2/2 on $mux $procmux$285.
+    dead port 2/2 on $mux $procmux$276.
+    dead port 2/2 on $mux $procmux$274.
+    dead port 2/2 on $mux $procmux$264.
+    dead port 2/2 on $mux $procmux$262.
+    dead port 2/2 on $mux $procmux$255.
+    dead port 2/2 on $mux $procmux$247.
+    dead port 2/2 on $mux $procmux$245.
+Running muxtree optimizer on module \apb_timer..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$386.
+    dead port 2/2 on $mux $procmux$384.
+    dead port 2/2 on $mux $procmux$374.
+    dead port 2/2 on $mux $procmux$404.
+    dead port 1/5 on $pmux $procmux$369.
+    dead port 2/5 on $pmux $procmux$369.
+    dead port 3/5 on $pmux $procmux$369.
+    dead port 4/5 on $pmux $procmux$369.
+    dead port 2/2 on $mux $procmux$362.
+    dead port 2/2 on $mux $procmux$395.
+Running muxtree optimizer on module \apb_soc..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$476.
+    dead port 1/2 on $mux $procmux$470.
+    dead port 1/2 on $mux $procmux$464.
+    dead port 1/2 on $mux $procmux$458.
+    dead port 1/2 on $mux $procmux$455.
+    dead port 1/2 on $mux $procmux$449.
+    dead port 1/2 on $mux $procmux$446.
+    dead port 1/2 on $mux $procmux$440.
+    dead port 1/2 on $mux $procmux$437.
+    dead port 2/2 on $mux $procmux$422.
+    dead port 2/2 on $mux $procmux$416.
+Running muxtree optimizer on module \apb_gpio..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$519.
+    dead port 2/2 on $mux $procmux$511.
+    dead port 1/4 on $pmux $procmux$507.
+    dead port 2/4 on $pmux $procmux$507.
+    dead port 3/4 on $pmux $procmux$507.
+    dead port 2/2 on $mux $procmux$500.
+    dead port 2/2 on $mux $procmux$527.
+Removed 46 multiplexer ports.
+<suppressed ~29 debug messages>
+
+7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\apb_uart_tx\DEFAULT_BAUD_DIVISOR=32'00000000000000000000000110110010.
+  Optimizing cells in module \apb_timer.
+    New ctrl vector for $pmux cell $procmux$390: { $procmux$403_CMP $auto$opt_reduce.cc:137:opt_pmux$611 }
+  Optimizing cells in module \apb_timer.
+  Optimizing cells in module \apb_soc.
+  Optimizing cells in module \apb_gpio.
+    New ctrl vector for $pmux cell $procmux$523: $auto$opt_reduce.cc:137:opt_pmux$613
+  Optimizing cells in module \apb_gpio.
+Performed a total of 2 changes.
+
+7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\apb_uart_tx\DEFAULT_BAUD_DIVISOR=32'00000000000000000000000110110010'.
+<suppressed ~3 debug messages>
+Finding identical cells in module `\apb_timer'.
+Finding identical cells in module `\apb_soc'.
+Finding identical cells in module `\apb_gpio'.
+Removed a total of 1 cells.
+
+7.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$569 ($adff) from module $paramod\apb_uart_tx\DEFAULT_BAUD_DIVISOR=32'00000000000000000000000110110010 (D = \PWDATA [0], Q = \enabled).
+Adding EN signal on $procdff$539 ($adff) from module $paramod\apb_uart_tx\DEFAULT_BAUD_DIVISOR=32'00000000000000000000000110110010 (D = $procmux$197_Y, Q = \uart_tx_o).
+Adding EN signal on $procdff$559 ($adff) from module $paramod\apb_uart_tx\DEFAULT_BAUD_DIVISOR=32'00000000000000000000000110110010 (D = \PWDATA, Q = \baud_divisor).
+Adding EN signal on $procdff$544 ($adff) from module $paramod\apb_uart_tx\DEFAULT_BAUD_DIVISOR=32'00000000000000000000000110110010 (D = $procmux$178_Y, Q = \state).
+Adding EN signal on $procdff$564 ($adff) from module $paramod\apb_uart_tx\DEFAULT_BAUD_DIVISOR=32'00000000000000000000000110110010 (D = $procmux$139_Y, Q = \baud_count).
+Adding EN signal on $procdff$549 ($adff) from module $paramod\apb_uart_tx\DEFAULT_BAUD_DIVISOR=32'00000000000000000000000110110010 (D = \PWDATA [7:0], Q = \shift_reg).
+Adding EN signal on $procdff$554 ($adff) from module $paramod\apb_uart_tx\DEFAULT_BAUD_DIVISOR=32'00000000000000000000000110110010 (D = $procmux$163_Y, Q = \bit_index).
+Adding EN signal on $procdff$584 ($adff) from module apb_timer (D = \PWDATA [1], Q = \control_reg [1]).
+Adding EN signal on $procdff$579 ($adff) from module apb_timer (D = \PWDATA, Q = \compare_reg).
+Adding EN signal on $procdff$599 ($adff) from module apb_gpio (D = \PWDATA, Q = \direction_reg).
+Adding EN signal on $procdff$594 ($adff) from module apb_gpio (D = \PWDATA, Q = \data_reg).
+
+7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\apb_uart_tx\DEFAULT_BAUD_DIVISOR=32'00000000000000000000000110110010..
+Finding unused cells or wires in module \apb_timer..
+Finding unused cells or wires in module \apb_soc..
+Finding unused cells or wires in module \apb_gpio..
+Removed 20 unused cells and 339 unused wires.
+<suppressed ~24 debug messages>
+
+7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\apb_uart_tx\DEFAULT_BAUD_DIVISOR=32'00000000000000000000000110110010.
+<suppressed ~4 debug messages>
+Optimizing module apb_gpio.
+Optimizing module apb_soc.
+Optimizing module apb_timer.
+
+7.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\apb_uart_tx\DEFAULT_BAUD_DIVISOR=32'00000000000000000000000110110010..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \apb_gpio..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \apb_soc..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \apb_timer..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~22 debug messages>
+
+7.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\apb_uart_tx\DEFAULT_BAUD_DIVISOR=32'00000000000000000000000110110010.
+    New ctrl vector for $pmux cell $procmux$139: { $procmux$151_CMP $auto$opt_reduce.cc:137:opt_pmux$683 $procmux$140_CMP }
+  Optimizing cells in module $paramod\apb_uart_tx\DEFAULT_BAUD_DIVISOR=32'00000000000000000000000110110010.
+  Optimizing cells in module \apb_gpio.
+  Optimizing cells in module \apb_soc.
+  Optimizing cells in module \apb_timer.
+Performed a total of 1 changes.
+
+7.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\apb_uart_tx\DEFAULT_BAUD_DIVISOR=32'00000000000000000000000110110010'.
+<suppressed ~24 debug messages>
+Finding identical cells in module `\apb_gpio'.
+Finding identical cells in module `\apb_soc'.
+Finding identical cells in module `\apb_timer'.
+Removed a total of 8 cells.
+
+7.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\apb_uart_tx\DEFAULT_BAUD_DIVISOR=32'00000000000000000000000110110010..
+Finding unused cells or wires in module \apb_gpio..
+Finding unused cells or wires in module \apb_soc..
+Finding unused cells or wires in module \apb_timer..
+Removed 0 unused cells and 8 unused wires.
+<suppressed ~1 debug messages>
+
+7.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\apb_uart_tx\DEFAULT_BAUD_DIVISOR=32'00000000000000000000000110110010.
+Optimizing module apb_gpio.
+Optimizing module apb_soc.
+Optimizing module apb_timer.
+
+7.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module $paramod\apb_uart_tx\DEFAULT_BAUD_DIVISOR=32'00000000000000000000000110110010..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \apb_gpio..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \apb_soc..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \apb_timer..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~22 debug messages>
+
+7.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module $paramod\apb_uart_tx\DEFAULT_BAUD_DIVISOR=32'00000000000000000000000110110010.
+  Optimizing cells in module \apb_gpio.
+  Optimizing cells in module \apb_soc.
+  Optimizing cells in module \apb_timer.
+Performed a total of 0 changes.
+
+7.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `$paramod\apb_uart_tx\DEFAULT_BAUD_DIVISOR=32'00000000000000000000000110110010'.
+Finding identical cells in module `\apb_gpio'.
+Finding identical cells in module `\apb_soc'.
+Finding identical cells in module `\apb_timer'.
+Removed a total of 0 cells.
+
+7.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\apb_uart_tx\DEFAULT_BAUD_DIVISOR=32'00000000000000000000000110110010..
+Finding unused cells or wires in module \apb_gpio..
+Finding unused cells or wires in module \apb_soc..
+Finding unused cells or wires in module \apb_timer..
+
+7.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\apb_uart_tx\DEFAULT_BAUD_DIVISOR=32'00000000000000000000000110110010.
+Optimizing module apb_gpio.
+Optimizing module apb_soc.
+Optimizing module apb_timer.
+
+7.23. Finished OPT passes. (There is nothing left to do.)
+
+8. Executing CHECK pass (checking for obvious problems).
+Checking module $paramod\apb_uart_tx\DEFAULT_BAUD_DIVISOR=32'00000000000000000000000110110010...
+Checking module apb_gpio...
+Checking module apb_soc...
+Checking module apb_timer...
+Found and reported 0 problems.
+
+9. Printing statistics.
+
+=== $paramod\apb_uart_tx\DEFAULT_BAUD_DIVISOR=32'00000000000000000000000110110010 ===
+
+   Number of wires:                 95
+   Number of wire bits:            500
+   Number of public wires:          22
+   Number of public wire bits:     194
+   Number of ports:                 13
+   Number of port bits:             82
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 88
+     $add                            1
+     $adffe                          7
+     $eq                             7
+     $logic_and                     11
+     $logic_not                      8
+     $logic_or                       1
+     $mux                           25
+     $ne                             7
+     $pmux                           7
+     $reduce_and                     7
+     $reduce_bool                    3
+     $reduce_or                      1
+     $shiftx                         1
+     $sub                            2
+
+=== apb_gpio ===
+
+   Number of wires:                 35
+   Number of wire bits:            352
+   Number of public wires:          19
+   Number of public wire bits:     305
+   Number of ports:                 14
+   Number of port bits:            176
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 23
+     $adff                           2
+     $adffe                          2
+     $eq                             2
+     $logic_and                      6
+     $logic_not                      2
+     $mux                            5
+     $pmux                           1
+     $reduce_and                     2
+     $reduce_or                      1
+
+=== apb_soc ===
+
+   Number of wires:                 54
+   Number of wire bits:            457
+   Number of public wires:          33
+   Number of public wire bits:     343
+   Number of ports:                 16
+   Number of port bits:            202
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 34
+     $eq                             2
+     $logic_and                      7
+     $logic_not                      3
+     $logic_or                       4
+     $mux                           14
+     $paramod\apb_uart_tx\DEFAULT_BAUD_DIVISOR=32'00000000000000000000000110110010      1
+     $reduce_bool                    1
+     apb_gpio                        1
+     apb_timer                       1
+
+=== apb_timer ===
+
+   Number of wires:                 56
+   Number of wire bits:            437
+   Number of public wires:          17
+   Number of public wire bits:     149
+   Number of ports:                 12
+   Number of port bits:             81
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 47
+     $add                            1
+     $adff                           3
+     $adffe                          2
+     $eq                             4
+     $logic_and                      8
+     $logic_not                      3
+     $mux                           21
+     $pmux                           2
+     $reduce_and                     2
+     $reduce_or                      1
+
+=== design hierarchy ===
+
+   apb_soc                           1
+     $paramod\apb_uart_tx\DEFAULT_BAUD_DIVISOR=32'00000000000000000000000110110010      1
+     apb_gpio                        1
+     apb_timer                       1
+
+   Number of wires:                240
+   Number of wire bits:           1746
+   Number of public wires:          91
+   Number of public wire bits:     991
+   Number of ports:                 55
+   Number of port bits:            541
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                189
+     $add                            2
+     $adff                           5
+     $adffe                         11
+     $eq                            15
+     $logic_and                     32
+     $logic_not                     16
+     $logic_or                       5
+     $mux                           65
+     $ne                             7
+     $pmux                          10
+     $reduce_and                    11
+     $reduce_bool                    4
+     $reduce_or                      3
+     $shiftx                         1
+     $sub                            2
+
+End of script. Logfile hash: b4339d9ce0, CPU: user 0.05s system 0.02s, MEM: 15.00 MB peak
+Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+Time spent: 22% 5x opt_expr (0 sec), 14% 3x opt_clean (0 sec), ...

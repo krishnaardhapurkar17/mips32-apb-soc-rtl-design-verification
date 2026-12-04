@@ -1,0 +1,15 @@
+{
+  "errors_exercised": [
+    "unmapped",
+    "unaligned",
+    "UART busy"
+  ],
+  "gpio_register_accesses": 48,
+  "seed": 659918,
+  "slaves_exercised": [
+    "GPIO",
+    "UART",
+    "timer"
+  ],
+  "wait_state_cycles_per_transfer": 2
+}

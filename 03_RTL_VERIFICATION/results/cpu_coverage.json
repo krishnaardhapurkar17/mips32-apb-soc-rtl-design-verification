@@ -1,0 +1,72 @@
+{
+  "directed": {
+    "ADD": 3,
+    "ADDI": 5,
+    "AND": 1,
+    "ANDI": 1,
+    "BEQ_NOT_TAKEN": 1,
+    "BEQ_TAKEN": 1,
+    "BNE_TAKEN": 1,
+    "LW": 1,
+    "OR": 1,
+    "ORI": 1,
+    "SUB": 1,
+    "SW": 1,
+    "XOR": 1,
+    "branch_flushes": 2,
+    "data_transactions": 2,
+    "data_wait_cycles": 4,
+    "load_use_stalls": 1,
+    "retired": 19,
+    "seed": 12648430
+  },
+  "seeded": [
+    {
+      "ADDI": 12,
+      "AND": 3,
+      "ANDI": 3,
+      "OR": 5,
+      "ORI": 2,
+      "SUB": 3,
+      "XOR": 4,
+      "branch_flushes": 0,
+      "data_transactions": 0,
+      "data_wait_cycles": 0,
+      "load_use_stalls": 0,
+      "retired": 32,
+      "seed": 4660
+    },
+    {
+      "ADD": 3,
+      "ADDI": 9,
+      "AND": 2,
+      "ANDI": 4,
+      "OR": 1,
+      "ORI": 8,
+      "SUB": 3,
+      "XOR": 2,
+      "branch_flushes": 0,
+      "data_transactions": 0,
+      "data_wait_cycles": 0,
+      "load_use_stalls": 0,
+      "retired": 32,
+      "seed": 24301
+    },
+    {
+      "ADD": 1,
+      "ADDI": 13,
+      "AND": 2,
+      "ANDI": 5,
+      "OR": 3,
+      "ORI": 4,
+      "SUB": 3,
+      "XOR": 1,
+      "branch_flushes": 0,
+      "data_transactions": 0,
+      "data_wait_cycles": 0,
+      "load_use_stalls": 0,
+      "retired": 32,
+      "seed": 12648430
+    }
+  ]
+}

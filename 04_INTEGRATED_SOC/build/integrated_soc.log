@@ -1,0 +1,3 @@
+VCD info: dumpfile build/integrated_soc.vcd opened for output.
+PASS integrated SoC: cycles=98 commits=31 stores=8 GPIO=42 timer_irq=1
+tb/tb_integrated_soc.sv:117: $finish called at 985000 (1ps)

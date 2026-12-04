@@ -1,0 +1,935 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2025  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+
+-- Running command `read_verilog -sv rtl/mips32_alu.sv rtl/mips32_cpu.sv rtl/mips32_decoder.sv rtl/mips32_regfile.sv; hierarchy -top mips32_cpu; proc; opt; check; stat' --
+
+1. Executing Verilog-2005 frontend: rtl/mips32_alu.sv
+Parsing SystemVerilog input from `rtl/mips32_alu.sv' to AST representation.
+Generating RTLIL representation for module `\mips32_alu'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/mips32_cpu.sv
+Parsing SystemVerilog input from `rtl/mips32_cpu.sv' to AST representation.
+Generating RTLIL representation for module `\mips32_cpu'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: rtl/mips32_decoder.sv
+Parsing SystemVerilog input from `rtl/mips32_decoder.sv' to AST representation.
+Generating RTLIL representation for module `\mips32_decoder'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: rtl/mips32_regfile.sv
+Parsing SystemVerilog input from `rtl/mips32_regfile.sv' to AST representation.
+Generating RTLIL representation for module `\mips32_regfile'.
+Warning: Replacing memory \registers with list of registers. See rtl/mips32_regfile.sv:25
+Successfully finished Verilog frontend.
+
+5. Executing HIERARCHY pass (managing design hierarchy).
+
+5.1. Analyzing design hierarchy..
+Top module:  \mips32_cpu
+Used module:     \mips32_alu
+Used module:     \mips32_regfile
+Used module:     \mips32_decoder
+
+5.2. Analyzing design hierarchy..
+Top module:  \mips32_cpu
+Used module:     \mips32_alu
+Used module:     \mips32_regfile
+Used module:     \mips32_decoder
+Removed 0 unused modules.
+
+6. Executing PROC pass (convert processes to netlists).
+
+6.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+6.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed 1 dead cases from process $proc$rtl/mips32_regfile.sv:0$131 in module mips32_regfile.
+Marked 1 switch rules as full_case in process $proc$rtl/mips32_regfile.sv:0$131 in module mips32_regfile.
+Removed 1 dead cases from process $proc$rtl/mips32_regfile.sv:0$128 in module mips32_regfile.
+Marked 1 switch rules as full_case in process $proc$rtl/mips32_regfile.sv:0$128 in module mips32_regfile.
+Marked 3 switch rules as full_case in process $proc$rtl/mips32_regfile.sv:22$118 in module mips32_regfile.
+Marked 3 switch rules as full_case in process $proc$rtl/mips32_decoder.sv:25$108 in module mips32_decoder.
+Marked 7 switch rules as full_case in process $proc$rtl/mips32_cpu.sv:252$97 in module mips32_cpu.
+Marked 3 switch rules as full_case in process $proc$rtl/mips32_cpu.sv:220$85 in module mips32_cpu.
+Marked 4 switch rules as full_case in process $proc$rtl/mips32_cpu.sv:182$42 in module mips32_cpu.
+Marked 2 switch rules as full_case in process $proc$rtl/mips32_cpu.sv:172$32 in module mips32_cpu.
+Marked 2 switch rules as full_case in process $proc$rtl/mips32_cpu.sv:159$21 in module mips32_cpu.
+Marked 1 switch rules as full_case in process $proc$rtl/mips32_alu.sv:16$1 in module mips32_alu.
+Removed a total of 2 dead cases.
+
+6.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 1 redundant assignment.
+Promoted 26 assignments to connections.
+
+6.4. Executing PROC_INIT pass (extract init attributes).
+
+6.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \PRESETn in `\mips32_regfile.$proc$rtl/mips32_regfile.sv:22$118'.
+Found async reset \PRESETn in `\mips32_cpu.$proc$rtl/mips32_cpu.sv:252$97'.
+
+6.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~28 debug messages>
+
+6.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\mips32_regfile.$proc$rtl/mips32_regfile.sv:0$131'.
+     1/1: $1$mem2reg_rd$\registers$rtl/mips32_regfile.sv:20$112_DATA[31:0]$133
+Creating decoders for process `\mips32_regfile.$proc$rtl/mips32_regfile.sv:0$128'.
+     1/1: $1$mem2reg_rd$\registers$rtl/mips32_regfile.sv:18$111_DATA[31:0]$130
+Creating decoders for process `\mips32_regfile.$proc$rtl/mips32_regfile.sv:22$118'.
+     1/37: $2$mem2reg_wr$\registers$rtl/mips32_regfile.sv:27$113_ADDR[4:0]$126
+     2/37: $2$mem2reg_wr$\registers$rtl/mips32_regfile.sv:27$113_DATA[31:0]$127
+     3/37: $1$mem2reg_wr$\registers$rtl/mips32_regfile.sv:27$113_DATA[31:0]$123
+     4/37: $1$mem2reg_wr$\registers$rtl/mips32_regfile.sv:27$113_ADDR[4:0]$122
+     5/37: $1\index[31:0]
+     6/37: $0\registers[31][31:0]
+     7/37: $0\registers[30][31:0]
+     8/37: $0\registers[29][31:0]
+     9/37: $0\registers[28][31:0]
+    10/37: $0\registers[27][31:0]
+    11/37: $0\registers[26][31:0]
+    12/37: $0\registers[25][31:0]
+    13/37: $0\registers[24][31:0]
+    14/37: $0\registers[23][31:0]
+    15/37: $0\registers[22][31:0]
+    16/37: $0\registers[21][31:0]
+    17/37: $0\registers[20][31:0]
+    18/37: $0\registers[19][31:0]
+    19/37: $0\registers[18][31:0]
+    20/37: $0\registers[17][31:0]
+    21/37: $0\registers[16][31:0]
+    22/37: $0\registers[15][31:0]
+    23/37: $0\registers[14][31:0]
+    24/37: $0\registers[13][31:0]
+    25/37: $0\registers[12][31:0]
+    26/37: $0\registers[11][31:0]
+    27/37: $0\registers[10][31:0]
+    28/37: $0\registers[9][31:0]
+    29/37: $0\registers[8][31:0]
+    30/37: $0\registers[7][31:0]
+    31/37: $0\registers[6][31:0]
+    32/37: $0\registers[5][31:0]
+    33/37: $0\registers[4][31:0]
+    34/37: $0\registers[3][31:0]
+    35/37: $0\registers[2][31:0]
+    36/37: $0\registers[1][31:0]
+    37/37: $0\registers[0][31:0]
+Creating decoders for process `\mips32_decoder.$proc$rtl/mips32_decoder.sv:25$108'.
+     1/29: $3\illegal_instruction_o[0:0]
+     2/29: $3\check_overflow_o[0:0]
+     3/29: $3\alu_operation_o[3:0]
+     4/29: $2\alu_operation_o[3:0]
+     5/29: $2\illegal_instruction_o[0:0]
+     6/29: $2\check_overflow_o[0:0]
+     7/29: $2\destination_is_rd_o[0:0]
+     8/29: $2\register_write_o[0:0]
+     9/29: $2\uses_rt_o[0:0]
+    10/29: $2\uses_rs_o[0:0]
+    11/29: $2\immediate_zero_extend_o[0:0]
+    12/29: $2\alu_uses_immediate_o[0:0]
+    13/29: $2\branch_not_equal_o[0:0]
+    14/29: $2\branch_equal_o[0:0]
+    15/29: $2\memory_write_o[0:0]
+    16/29: $2\memory_read_o[0:0]
+    17/29: $1\illegal_instruction_o[0:0]
+    18/29: $1\alu_operation_o[3:0]
+    19/29: $1\check_overflow_o[0:0]
+    20/29: $1\immediate_zero_extend_o[0:0]
+    21/29: $1\alu_uses_immediate_o[0:0]
+    22/29: $1\branch_not_equal_o[0:0]
+    23/29: $1\branch_equal_o[0:0]
+    24/29: $1\memory_write_o[0:0]
+    25/29: $1\memory_read_o[0:0]
+    26/29: $1\destination_is_rd_o[0:0]
+    27/29: $1\register_write_o[0:0]
+    28/29: $1\uses_rt_o[0:0]
+    29/29: $1\uses_rs_o[0:0]
+Creating decoders for process `\mips32_cpu.$proc$rtl/mips32_cpu.sv:252$97'.
+     1/43: $0\memwb_valid[0:0]
+     2/43: $0\exception_state[2:0]
+     3/43: $0\halted_state[0:0]
+     4/43: $0\memwb_memory_data[31:0]
+     5/43: $0\memwb_memory_address[31:0]
+     6/43: $0\memwb_memory_write[0:0]
+     7/43: $0\memwb_register_data[31:0]
+     8/43: $0\memwb_destination[4:0]
+     9/43: $0\memwb_register_write[0:0]
+    10/43: $0\memwb_instruction[31:0]
+    11/43: $0\memwb_pc[31:0]
+    12/43: $0\exmem_store_data[31:0]
+    13/43: $0\exmem_alu_result[31:0]
+    14/43: $0\exmem_memory_write[0:0]
+    15/43: $0\exmem_memory_read[0:0]
+    16/43: $0\exmem_destination[4:0]
+    17/43: $0\exmem_register_write[0:0]
+    18/43: $0\exmem_instruction[31:0]
+    19/43: $0\exmem_pc[31:0]
+    20/43: $0\exmem_valid[0:0]
+    21/43: $0\idex_illegal[0:0]
+    22/43: $0\idex_check_overflow[0:0]
+    23/43: $0\idex_branch_not_equal[0:0]
+    24/43: $0\idex_branch_equal[0:0]
+    25/43: $0\idex_memory_write[0:0]
+    26/43: $0\idex_memory_read[0:0]
+    27/43: $0\idex_destination_is_rd[0:0]
+    28/43: $0\idex_register_write[0:0]
+    29/43: $0\idex_alu_uses_immediate[0:0]
+    30/43: $0\idex_alu_operation[3:0]
+    31/43: $0\idex_immediate[31:0]
+    32/43: $0\idex_operand_b[31:0]
+    33/43: $0\idex_operand_a[31:0]
+    34/43: $0\idex_rd[4:0]
+    35/43: $0\idex_rt[4:0]
+    36/43: $0\idex_rs[4:0]
+    37/43: $0\idex_instruction[31:0]
+    38/43: $0\idex_pc[31:0]
+    39/43: $0\idex_valid[0:0]
+    40/43: $0\ifid_instruction[31:0]
+    41/43: $0\ifid_pc[31:0]
+    42/43: $0\ifid_valid[0:0]
+    43/43: $0\program_counter[31:0]
+Creating decoders for process `\mips32_cpu.$proc$rtl/mips32_cpu.sv:220$85'.
+     1/3: $3\execute_exception_code[2:0]
+     2/3: $2\execute_exception_code[2:0]
+     3/3: $1\execute_exception_code[2:0]
+Creating decoders for process `\mips32_cpu.$proc$rtl/mips32_cpu.sv:182$42'.
+     1/4: $2\execute_operand_b_register[31:0]
+     2/4: $1\execute_operand_b_register[31:0]
+     3/4: $2\execute_operand_a[31:0]
+     4/4: $1\execute_operand_a[31:0]
+Creating decoders for process `\mips32_cpu.$proc$rtl/mips32_cpu.sv:172$32'.
+     1/2: $2\load_use_stall[0:0]
+     2/2: $1\load_use_stall[0:0]
+Creating decoders for process `\mips32_cpu.$proc$rtl/mips32_cpu.sv:159$21'.
+     1/2: $1\decode_operand_b[31:0]
+     2/2: $1\decode_operand_a[31:0]
+Creating decoders for process `\mips32_alu.$proc$rtl/mips32_alu.sv:16$1'.
+     1/2: $1\overflow_o[0:0]
+     2/2: $1\result_o[31:0]
+
+6.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\mips32_regfile.$mem2reg_rd$\registers$rtl/mips32_regfile.sv:20$112_DATA' from process `\mips32_regfile.$proc$rtl/mips32_regfile.sv:0$131'.
+No latch inferred for signal `\mips32_regfile.$mem2reg_rd$\registers$rtl/mips32_regfile.sv:18$111_DATA' from process `\mips32_regfile.$proc$rtl/mips32_regfile.sv:0$128'.
+No latch inferred for signal `\mips32_decoder.\uses_rs_o' from process `\mips32_decoder.$proc$rtl/mips32_decoder.sv:25$108'.
+No latch inferred for signal `\mips32_decoder.\uses_rt_o' from process `\mips32_decoder.$proc$rtl/mips32_decoder.sv:25$108'.
+No latch inferred for signal `\mips32_decoder.\register_write_o' from process `\mips32_decoder.$proc$rtl/mips32_decoder.sv:25$108'.
+No latch inferred for signal `\mips32_decoder.\destination_is_rd_o' from process `\mips32_decoder.$proc$rtl/mips32_decoder.sv:25$108'.
+No latch inferred for signal `\mips32_decoder.\memory_read_o' from process `\mips32_decoder.$proc$rtl/mips32_decoder.sv:25$108'.
+No latch inferred for signal `\mips32_decoder.\memory_write_o' from process `\mips32_decoder.$proc$rtl/mips32_decoder.sv:25$108'.
+No latch inferred for signal `\mips32_decoder.\branch_equal_o' from process `\mips32_decoder.$proc$rtl/mips32_decoder.sv:25$108'.
+No latch inferred for signal `\mips32_decoder.\branch_not_equal_o' from process `\mips32_decoder.$proc$rtl/mips32_decoder.sv:25$108'.
+No latch inferred for signal `\mips32_decoder.\alu_uses_immediate_o' from process `\mips32_decoder.$proc$rtl/mips32_decoder.sv:25$108'.
+No latch inferred for signal `\mips32_decoder.\immediate_zero_extend_o' from process `\mips32_decoder.$proc$rtl/mips32_decoder.sv:25$108'.
+No latch inferred for signal `\mips32_decoder.\check_overflow_o' from process `\mips32_decoder.$proc$rtl/mips32_decoder.sv:25$108'.
+No latch inferred for signal `\mips32_decoder.\illegal_instruction_o' from process `\mips32_decoder.$proc$rtl/mips32_decoder.sv:25$108'.
+No latch inferred for signal `\mips32_decoder.\alu_operation_o' from process `\mips32_decoder.$proc$rtl/mips32_decoder.sv:25$108'.
+No latch inferred for signal `\mips32_cpu.\execute_exception_code' from process `\mips32_cpu.$proc$rtl/mips32_cpu.sv:220$85'.
+No latch inferred for signal `\mips32_cpu.\execute_operand_a' from process `\mips32_cpu.$proc$rtl/mips32_cpu.sv:182$42'.
+No latch inferred for signal `\mips32_cpu.\execute_operand_b_register' from process `\mips32_cpu.$proc$rtl/mips32_cpu.sv:182$42'.
+No latch inferred for signal `\mips32_cpu.\load_use_stall' from process `\mips32_cpu.$proc$rtl/mips32_cpu.sv:172$32'.
+No latch inferred for signal `\mips32_cpu.\decode_operand_a' from process `\mips32_cpu.$proc$rtl/mips32_cpu.sv:159$21'.
+No latch inferred for signal `\mips32_cpu.\decode_operand_b' from process `\mips32_cpu.$proc$rtl/mips32_cpu.sv:159$21'.
+No latch inferred for signal `\mips32_alu.\result_o' from process `\mips32_alu.$proc$rtl/mips32_alu.sv:16$1'.
+No latch inferred for signal `\mips32_alu.\overflow_o' from process `\mips32_alu.$proc$rtl/mips32_alu.sv:16$1'.
+
+6.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\mips32_regfile.\index' using process `\mips32_regfile.$proc$rtl/mips32_regfile.sv:22$118'.
+  created $adff cell `$procdff$1801' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_regfile.\registers[0]' using process `\mips32_regfile.$proc$rtl/mips32_regfile.sv:22$118'.
+  created $adff cell `$procdff$1806' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_regfile.\registers[1]' using process `\mips32_regfile.$proc$rtl/mips32_regfile.sv:22$118'.
+  created $adff cell `$procdff$1811' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_regfile.\registers[2]' using process `\mips32_regfile.$proc$rtl/mips32_regfile.sv:22$118'.
+  created $adff cell `$procdff$1816' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_regfile.\registers[3]' using process `\mips32_regfile.$proc$rtl/mips32_regfile.sv:22$118'.
+  created $adff cell `$procdff$1821' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_regfile.\registers[4]' using process `\mips32_regfile.$proc$rtl/mips32_regfile.sv:22$118'.
+  created $adff cell `$procdff$1826' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_regfile.\registers[5]' using process `\mips32_regfile.$proc$rtl/mips32_regfile.sv:22$118'.
+  created $adff cell `$procdff$1831' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_regfile.\registers[6]' using process `\mips32_regfile.$proc$rtl/mips32_regfile.sv:22$118'.
+  created $adff cell `$procdff$1836' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_regfile.\registers[7]' using process `\mips32_regfile.$proc$rtl/mips32_regfile.sv:22$118'.
+  created $adff cell `$procdff$1841' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_regfile.\registers[8]' using process `\mips32_regfile.$proc$rtl/mips32_regfile.sv:22$118'.
+  created $adff cell `$procdff$1846' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_regfile.\registers[9]' using process `\mips32_regfile.$proc$rtl/mips32_regfile.sv:22$118'.
+  created $adff cell `$procdff$1851' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_regfile.\registers[10]' using process `\mips32_regfile.$proc$rtl/mips32_regfile.sv:22$118'.
+  created $adff cell `$procdff$1856' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_regfile.\registers[11]' using process `\mips32_regfile.$proc$rtl/mips32_regfile.sv:22$118'.
+  created $adff cell `$procdff$1861' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_regfile.\registers[12]' using process `\mips32_regfile.$proc$rtl/mips32_regfile.sv:22$118'.
+  created $adff cell `$procdff$1866' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_regfile.\registers[13]' using process `\mips32_regfile.$proc$rtl/mips32_regfile.sv:22$118'.
+  created $adff cell `$procdff$1871' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_regfile.\registers[14]' using process `\mips32_regfile.$proc$rtl/mips32_regfile.sv:22$118'.
+  created $adff cell `$procdff$1876' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_regfile.\registers[15]' using process `\mips32_regfile.$proc$rtl/mips32_regfile.sv:22$118'.
+  created $adff cell `$procdff$1881' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_regfile.\registers[16]' using process `\mips32_regfile.$proc$rtl/mips32_regfile.sv:22$118'.
+  created $adff cell `$procdff$1886' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_regfile.\registers[17]' using process `\mips32_regfile.$proc$rtl/mips32_regfile.sv:22$118'.
+  created $adff cell `$procdff$1891' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_regfile.\registers[18]' using process `\mips32_regfile.$proc$rtl/mips32_regfile.sv:22$118'.
+  created $adff cell `$procdff$1896' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_regfile.\registers[19]' using process `\mips32_regfile.$proc$rtl/mips32_regfile.sv:22$118'.
+  created $adff cell `$procdff$1901' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_regfile.\registers[20]' using process `\mips32_regfile.$proc$rtl/mips32_regfile.sv:22$118'.
+  created $adff cell `$procdff$1906' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_regfile.\registers[21]' using process `\mips32_regfile.$proc$rtl/mips32_regfile.sv:22$118'.
+  created $adff cell `$procdff$1911' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_regfile.\registers[22]' using process `\mips32_regfile.$proc$rtl/mips32_regfile.sv:22$118'.
+  created $adff cell `$procdff$1916' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_regfile.\registers[23]' using process `\mips32_regfile.$proc$rtl/mips32_regfile.sv:22$118'.
+  created $adff cell `$procdff$1921' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_regfile.\registers[24]' using process `\mips32_regfile.$proc$rtl/mips32_regfile.sv:22$118'.
+  created $adff cell `$procdff$1926' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_regfile.\registers[25]' using process `\mips32_regfile.$proc$rtl/mips32_regfile.sv:22$118'.
+  created $adff cell `$procdff$1931' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_regfile.\registers[26]' using process `\mips32_regfile.$proc$rtl/mips32_regfile.sv:22$118'.
+  created $adff cell `$procdff$1936' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_regfile.\registers[27]' using process `\mips32_regfile.$proc$rtl/mips32_regfile.sv:22$118'.
+  created $adff cell `$procdff$1941' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_regfile.\registers[28]' using process `\mips32_regfile.$proc$rtl/mips32_regfile.sv:22$118'.
+  created $adff cell `$procdff$1946' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_regfile.\registers[29]' using process `\mips32_regfile.$proc$rtl/mips32_regfile.sv:22$118'.
+  created $adff cell `$procdff$1951' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_regfile.\registers[30]' using process `\mips32_regfile.$proc$rtl/mips32_regfile.sv:22$118'.
+  created $adff cell `$procdff$1956' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_regfile.\registers[31]' using process `\mips32_regfile.$proc$rtl/mips32_regfile.sv:22$118'.
+  created $adff cell `$procdff$1961' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_regfile.$mem2reg_wr$\registers$rtl/mips32_regfile.sv:27$113_ADDR' using process `\mips32_regfile.$proc$rtl/mips32_regfile.sv:22$118'.
+  created $adff cell `$procdff$1966' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_regfile.$mem2reg_wr$\registers$rtl/mips32_regfile.sv:27$113_DATA' using process `\mips32_regfile.$proc$rtl/mips32_regfile.sv:22$118'.
+  created $adff cell `$procdff$1971' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_cpu.\program_counter' using process `\mips32_cpu.$proc$rtl/mips32_cpu.sv:252$97'.
+  created $adff cell `$procdff$1976' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_cpu.\ifid_valid' using process `\mips32_cpu.$proc$rtl/mips32_cpu.sv:252$97'.
+  created $adff cell `$procdff$1981' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_cpu.\ifid_pc' using process `\mips32_cpu.$proc$rtl/mips32_cpu.sv:252$97'.
+  created $adff cell `$procdff$1986' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_cpu.\ifid_instruction' using process `\mips32_cpu.$proc$rtl/mips32_cpu.sv:252$97'.
+  created $adff cell `$procdff$1991' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_cpu.\idex_valid' using process `\mips32_cpu.$proc$rtl/mips32_cpu.sv:252$97'.
+  created $adff cell `$procdff$1996' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_cpu.\idex_pc' using process `\mips32_cpu.$proc$rtl/mips32_cpu.sv:252$97'.
+  created $adff cell `$procdff$2001' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_cpu.\idex_instruction' using process `\mips32_cpu.$proc$rtl/mips32_cpu.sv:252$97'.
+  created $adff cell `$procdff$2006' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_cpu.\idex_rs' using process `\mips32_cpu.$proc$rtl/mips32_cpu.sv:252$97'.
+  created $adff cell `$procdff$2011' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_cpu.\idex_rt' using process `\mips32_cpu.$proc$rtl/mips32_cpu.sv:252$97'.
+  created $adff cell `$procdff$2016' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_cpu.\idex_rd' using process `\mips32_cpu.$proc$rtl/mips32_cpu.sv:252$97'.
+  created $adff cell `$procdff$2021' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_cpu.\idex_operand_a' using process `\mips32_cpu.$proc$rtl/mips32_cpu.sv:252$97'.
+  created $adff cell `$procdff$2026' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_cpu.\idex_operand_b' using process `\mips32_cpu.$proc$rtl/mips32_cpu.sv:252$97'.
+  created $adff cell `$procdff$2031' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_cpu.\idex_immediate' using process `\mips32_cpu.$proc$rtl/mips32_cpu.sv:252$97'.
+  created $adff cell `$procdff$2036' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_cpu.\idex_alu_operation' using process `\mips32_cpu.$proc$rtl/mips32_cpu.sv:252$97'.
+  created $adff cell `$procdff$2041' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_cpu.\idex_alu_uses_immediate' using process `\mips32_cpu.$proc$rtl/mips32_cpu.sv:252$97'.
+  created $adff cell `$procdff$2046' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_cpu.\idex_register_write' using process `\mips32_cpu.$proc$rtl/mips32_cpu.sv:252$97'.
+  created $adff cell `$procdff$2051' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_cpu.\idex_destination_is_rd' using process `\mips32_cpu.$proc$rtl/mips32_cpu.sv:252$97'.
+  created $adff cell `$procdff$2056' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_cpu.\idex_memory_read' using process `\mips32_cpu.$proc$rtl/mips32_cpu.sv:252$97'.
+  created $adff cell `$procdff$2061' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_cpu.\idex_memory_write' using process `\mips32_cpu.$proc$rtl/mips32_cpu.sv:252$97'.
+  created $adff cell `$procdff$2066' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_cpu.\idex_branch_equal' using process `\mips32_cpu.$proc$rtl/mips32_cpu.sv:252$97'.
+  created $adff cell `$procdff$2071' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_cpu.\idex_branch_not_equal' using process `\mips32_cpu.$proc$rtl/mips32_cpu.sv:252$97'.
+  created $adff cell `$procdff$2076' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_cpu.\idex_check_overflow' using process `\mips32_cpu.$proc$rtl/mips32_cpu.sv:252$97'.
+  created $adff cell `$procdff$2081' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_cpu.\idex_illegal' using process `\mips32_cpu.$proc$rtl/mips32_cpu.sv:252$97'.
+  created $adff cell `$procdff$2086' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_cpu.\exmem_valid' using process `\mips32_cpu.$proc$rtl/mips32_cpu.sv:252$97'.
+  created $adff cell `$procdff$2091' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_cpu.\exmem_pc' using process `\mips32_cpu.$proc$rtl/mips32_cpu.sv:252$97'.
+  created $adff cell `$procdff$2096' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_cpu.\exmem_instruction' using process `\mips32_cpu.$proc$rtl/mips32_cpu.sv:252$97'.
+  created $adff cell `$procdff$2101' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_cpu.\exmem_register_write' using process `\mips32_cpu.$proc$rtl/mips32_cpu.sv:252$97'.
+  created $adff cell `$procdff$2106' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_cpu.\exmem_destination' using process `\mips32_cpu.$proc$rtl/mips32_cpu.sv:252$97'.
+  created $adff cell `$procdff$2111' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_cpu.\exmem_memory_read' using process `\mips32_cpu.$proc$rtl/mips32_cpu.sv:252$97'.
+  created $adff cell `$procdff$2116' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_cpu.\exmem_memory_write' using process `\mips32_cpu.$proc$rtl/mips32_cpu.sv:252$97'.
+  created $adff cell `$procdff$2121' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_cpu.\exmem_alu_result' using process `\mips32_cpu.$proc$rtl/mips32_cpu.sv:252$97'.
+  created $adff cell `$procdff$2126' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_cpu.\exmem_store_data' using process `\mips32_cpu.$proc$rtl/mips32_cpu.sv:252$97'.
+  created $adff cell `$procdff$2131' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_cpu.\memwb_valid' using process `\mips32_cpu.$proc$rtl/mips32_cpu.sv:252$97'.
+  created $adff cell `$procdff$2136' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_cpu.\memwb_pc' using process `\mips32_cpu.$proc$rtl/mips32_cpu.sv:252$97'.
+  created $adff cell `$procdff$2141' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_cpu.\memwb_instruction' using process `\mips32_cpu.$proc$rtl/mips32_cpu.sv:252$97'.
+  created $adff cell `$procdff$2146' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_cpu.\memwb_register_write' using process `\mips32_cpu.$proc$rtl/mips32_cpu.sv:252$97'.
+  created $adff cell `$procdff$2151' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_cpu.\memwb_destination' using process `\mips32_cpu.$proc$rtl/mips32_cpu.sv:252$97'.
+  created $adff cell `$procdff$2156' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_cpu.\memwb_register_data' using process `\mips32_cpu.$proc$rtl/mips32_cpu.sv:252$97'.
+  created $adff cell `$procdff$2161' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_cpu.\memwb_memory_write' using process `\mips32_cpu.$proc$rtl/mips32_cpu.sv:252$97'.
+  created $adff cell `$procdff$2166' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_cpu.\memwb_memory_address' using process `\mips32_cpu.$proc$rtl/mips32_cpu.sv:252$97'.
+  created $adff cell `$procdff$2171' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_cpu.\memwb_memory_data' using process `\mips32_cpu.$proc$rtl/mips32_cpu.sv:252$97'.
+  created $adff cell `$procdff$2176' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_cpu.\halted_state' using process `\mips32_cpu.$proc$rtl/mips32_cpu.sv:252$97'.
+  created $adff cell `$procdff$2181' with positive edge clock and positive level reset.
+Creating register for signal `\mips32_cpu.\exception_state' using process `\mips32_cpu.$proc$rtl/mips32_cpu.sv:252$97'.
+  created $adff cell `$procdff$2186' with positive edge clock and positive level reset.
+
+6.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+6.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\mips32_regfile.$proc$rtl/mips32_regfile.sv:0$131'.
+Removing empty process `mips32_regfile.$proc$rtl/mips32_regfile.sv:0$131'.
+Found and cleaned up 1 empty switch in `\mips32_regfile.$proc$rtl/mips32_regfile.sv:0$128'.
+Removing empty process `mips32_regfile.$proc$rtl/mips32_regfile.sv:0$128'.
+Found and cleaned up 2 empty switches in `\mips32_regfile.$proc$rtl/mips32_regfile.sv:22$118'.
+Removing empty process `mips32_regfile.$proc$rtl/mips32_regfile.sv:22$118'.
+Found and cleaned up 3 empty switches in `\mips32_decoder.$proc$rtl/mips32_decoder.sv:25$108'.
+Removing empty process `mips32_decoder.$proc$rtl/mips32_decoder.sv:25$108'.
+Found and cleaned up 9 empty switches in `\mips32_cpu.$proc$rtl/mips32_cpu.sv:252$97'.
+Removing empty process `mips32_cpu.$proc$rtl/mips32_cpu.sv:252$97'.
+Found and cleaned up 3 empty switches in `\mips32_cpu.$proc$rtl/mips32_cpu.sv:220$85'.
+Removing empty process `mips32_cpu.$proc$rtl/mips32_cpu.sv:220$85'.
+Found and cleaned up 4 empty switches in `\mips32_cpu.$proc$rtl/mips32_cpu.sv:182$42'.
+Removing empty process `mips32_cpu.$proc$rtl/mips32_cpu.sv:182$42'.
+Found and cleaned up 2 empty switches in `\mips32_cpu.$proc$rtl/mips32_cpu.sv:172$32'.
+Removing empty process `mips32_cpu.$proc$rtl/mips32_cpu.sv:172$32'.
+Found and cleaned up 2 empty switches in `\mips32_cpu.$proc$rtl/mips32_cpu.sv:159$21'.
+Removing empty process `mips32_cpu.$proc$rtl/mips32_cpu.sv:159$21'.
+Found and cleaned up 1 empty switch in `\mips32_alu.$proc$rtl/mips32_alu.sv:16$1'.
+Removing empty process `mips32_alu.$proc$rtl/mips32_alu.sv:16$1'.
+Cleaned up 28 empty switches.
+
+6.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mips32_regfile.
+<suppressed ~76 debug messages>
+Optimizing module mips32_decoder.
+<suppressed ~11 debug messages>
+Optimizing module mips32_cpu.
+<suppressed ~97 debug messages>
+Optimizing module mips32_alu.
+<suppressed ~2 debug messages>
+
+7. Executing OPT pass (performing simple optimizations).
+
+7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mips32_regfile.
+Optimizing module mips32_decoder.
+Optimizing module mips32_cpu.
+Optimizing module mips32_alu.
+
+7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mips32_regfile'.
+<suppressed ~108 debug messages>
+Finding identical cells in module `\mips32_decoder'.
+<suppressed ~135 debug messages>
+Finding identical cells in module `\mips32_cpu'.
+<suppressed ~189 debug messages>
+Finding identical cells in module `\mips32_alu'.
+<suppressed ~9 debug messages>
+Removed a total of 147 cells.
+
+7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \mips32_regfile..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$204.
+    dead port 2/2 on $mux $procmux$204.
+    dead port 1/2 on $mux $procmux$201.
+    dead port 2/2 on $mux $procmux$201.
+    dead port 32/33 on $pmux $procmux$167.
+    dead port 32/33 on $pmux $procmux$134.
+Running muxtree optimizer on module \mips32_decoder..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $procmux$990.
+    dead port 1/2 on $mux $procmux$1056.
+    dead port 1/2 on $mux $procmux$981.
+    dead port 1/2 on $mux $procmux$1047.
+    dead port 1/2 on $mux $procmux$1039.
+    dead port 1/2 on $mux $procmux$968.
+    dead port 1/2 on $mux $procmux$955.
+    dead port 1/2 on $mux $procmux$1032.
+    dead port 1/2 on $mux $procmux$942.
+    dead port 1/2 on $mux $procmux$1026.
+    dead port 1/2 on $mux $procmux$929.
+    dead port 1/2 on $mux $procmux$1014.
+    dead port 1/2 on $mux $procmux$919.
+    dead port 2/2 on $mux $procmux$916.
+    dead port 1/2 on $mux $procmux$1003.
+    dead port 1/2 on $mux $procmux$900.
+    dead port 2/2 on $mux $procmux$897.
+    dead port 1/2 on $mux $procmux$880.
+    dead port 2/2 on $mux $procmux$877.
+Running muxtree optimizer on module \mips32_cpu..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+      Replacing known input bits on port B of cell $procmux$1128: \halted_state -> 1'1
+      Replacing known input bits on port B of cell $procmux$1125: \halted_state -> 1'0
+      Replacing known input bits on port A of cell $procmux$1119: \halted_state -> 1'0
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$1772.
+    dead port 1/2 on $mux $procmux$1763.
+    dead port 1/2 on $mux $procmux$1754.
+    dead port 1/2 on $mux $procmux$1745.
+    dead port 1/2 on $mux $procmux$1739.
+    dead port 1/2 on $mux $procmux$1736.
+Running muxtree optimizer on module \mips32_alu..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 31 multiplexer ports.
+<suppressed ~96 debug messages>
+
+7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \mips32_regfile.
+  Optimizing cells in module \mips32_decoder.
+    New ctrl vector for $pmux cell $procmux$932: { $procmux$1001_CMP $auto$opt_reduce.cc:137:opt_pmux$2188 }
+    New ctrl vector for $pmux cell $procmux$1019: $auto$opt_reduce.cc:137:opt_pmux$2190
+    New ctrl vector for $pmux cell $procmux$1010: $auto$opt_reduce.cc:137:opt_pmux$2192
+    New ctrl vector for $pmux cell $procmux$922: { $procmux$1001_CMP $procmux$1023_CMP $procmux$1022_CMP $auto$opt_reduce.cc:137:opt_pmux$2194 }
+    New ctrl vector for $pmux cell $procmux$974: $auto$opt_reduce.cc:137:opt_pmux$2196
+    New ctrl vector for $pmux cell $procmux$984: $auto$opt_reduce.cc:137:opt_pmux$2198
+    New ctrl vector for $pmux cell $procmux$894: $auto$opt_reduce.cc:137:opt_pmux$2200
+    New ctrl vector for $pmux cell $procmux$871: $auto$opt_reduce.cc:137:opt_pmux$2202
+    New ctrl vector for $pmux cell $procmux$993: $auto$opt_reduce.cc:137:opt_pmux$2204
+  Optimizing cells in module \mips32_decoder.
+  Optimizing cells in module \mips32_cpu.
+  Optimizing cells in module \mips32_alu.
+Performed a total of 9 changes.
+
+7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mips32_regfile'.
+Finding identical cells in module `\mips32_decoder'.
+Finding identical cells in module `\mips32_cpu'.
+Finding identical cells in module `\mips32_alu'.
+Removed a total of 0 cells.
+
+7.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$1886 ($adff) from module mips32_regfile (D = \write_data_i, Q = \registers[16]).
+Adding EN signal on $procdff$1856 ($adff) from module mips32_regfile (D = \write_data_i, Q = \registers[10]).
+Adding EN signal on $procdff$1851 ($adff) from module mips32_regfile (D = \write_data_i, Q = \registers[9]).
+Adding EN signal on $procdff$1901 ($adff) from module mips32_regfile (D = \write_data_i, Q = \registers[19]).
+Adding EN signal on $procdff$1911 ($adff) from module mips32_regfile (D = \write_data_i, Q = \registers[21]).
+Handling D = Q on $procdff$1801 ($adff) from module mips32_regfile (removing D path).
+Adding EN signal on $procdff$1951 ($adff) from module mips32_regfile (D = \write_data_i, Q = \registers[29]).
+Adding EN signal on $procdff$1861 ($adff) from module mips32_regfile (D = \write_data_i, Q = \registers[11]).
+Adding EN signal on $procdff$1806 ($adff) from module mips32_regfile (D = \write_data_i, Q = \registers[0]).
+Adding EN signal on $procdff$1941 ($adff) from module mips32_regfile (D = \write_data_i, Q = \registers[27]).
+Adding EN signal on $procdff$1921 ($adff) from module mips32_regfile (D = \write_data_i, Q = \registers[23]).
+Adding EN signal on $procdff$1811 ($adff) from module mips32_regfile (D = \write_data_i, Q = \registers[1]).
+Adding EN signal on $procdff$1866 ($adff) from module mips32_regfile (D = \write_data_i, Q = \registers[12]).
+Adding EN signal on $procdff$1816 ($adff) from module mips32_regfile (D = \write_data_i, Q = \registers[2]).
+Adding EN signal on $procdff$1891 ($adff) from module mips32_regfile (D = \write_data_i, Q = \registers[17]).
+Adding EN signal on $procdff$1916 ($adff) from module mips32_regfile (D = \write_data_i, Q = \registers[22]).
+Adding EN signal on $procdff$1821 ($adff) from module mips32_regfile (D = \write_data_i, Q = \registers[3]).
+Adding EN signal on $procdff$1936 ($adff) from module mips32_regfile (D = \write_data_i, Q = \registers[26]).
+Adding EN signal on $procdff$1871 ($adff) from module mips32_regfile (D = \write_data_i, Q = \registers[13]).
+Adding EN signal on $procdff$1826 ($adff) from module mips32_regfile (D = \write_data_i, Q = \registers[4]).
+Adding EN signal on $procdff$1906 ($adff) from module mips32_regfile (D = \write_data_i, Q = \registers[20]).
+Adding EN signal on $procdff$1961 ($adff) from module mips32_regfile (D = \write_data_i, Q = \registers[31]).
+Adding EN signal on $procdff$1831 ($adff) from module mips32_regfile (D = \write_data_i, Q = \registers[5]).
+Adding EN signal on $procdff$1946 ($adff) from module mips32_regfile (D = \write_data_i, Q = \registers[28]).
+Adding EN signal on $procdff$1876 ($adff) from module mips32_regfile (D = \write_data_i, Q = \registers[14]).
+Adding EN signal on $procdff$1836 ($adff) from module mips32_regfile (D = \write_data_i, Q = \registers[6]).
+Adding EN signal on $procdff$1896 ($adff) from module mips32_regfile (D = \write_data_i, Q = \registers[18]).
+Adding EN signal on $procdff$1841 ($adff) from module mips32_regfile (D = \write_data_i, Q = \registers[7]).
+Adding EN signal on $procdff$1881 ($adff) from module mips32_regfile (D = \write_data_i, Q = \registers[15]).
+Adding EN signal on $procdff$1956 ($adff) from module mips32_regfile (D = \write_data_i, Q = \registers[30]).
+Adding EN signal on $procdff$1846 ($adff) from module mips32_regfile (D = \write_data_i, Q = \registers[8]).
+Adding EN signal on $procdff$1926 ($adff) from module mips32_regfile (D = \write_data_i, Q = \registers[24]).
+Adding EN signal on $procdff$1931 ($adff) from module mips32_regfile (D = \write_data_i, Q = \registers[25]).
+Setting constant 0-bit at position 0 on $procdff$1801 ($dlatch) from module mips32_regfile.
+Setting constant 0-bit at position 1 on $procdff$1801 ($dlatch) from module mips32_regfile.
+Setting constant 0-bit at position 2 on $procdff$1801 ($dlatch) from module mips32_regfile.
+Setting constant 0-bit at position 3 on $procdff$1801 ($dlatch) from module mips32_regfile.
+Setting constant 0-bit at position 4 on $procdff$1801 ($dlatch) from module mips32_regfile.
+Setting constant 1-bit at position 5 on $procdff$1801 ($dlatch) from module mips32_regfile.
+Setting constant 0-bit at position 6 on $procdff$1801 ($dlatch) from module mips32_regfile.
+Setting constant 0-bit at position 7 on $procdff$1801 ($dlatch) from module mips32_regfile.
+Setting constant 0-bit at position 8 on $procdff$1801 ($dlatch) from module mips32_regfile.
+Setting constant 0-bit at position 9 on $procdff$1801 ($dlatch) from module mips32_regfile.
+Setting constant 0-bit at position 10 on $procdff$1801 ($dlatch) from module mips32_regfile.
+Setting constant 0-bit at position 11 on $procdff$1801 ($dlatch) from module mips32_regfile.
+Setting constant 0-bit at position 12 on $procdff$1801 ($dlatch) from module mips32_regfile.
+Setting constant 0-bit at position 13 on $procdff$1801 ($dlatch) from module mips32_regfile.
+Setting constant 0-bit at position 14 on $procdff$1801 ($dlatch) from module mips32_regfile.
+Setting constant 0-bit at position 15 on $procdff$1801 ($dlatch) from module mips32_regfile.
+Setting constant 0-bit at position 16 on $procdff$1801 ($dlatch) from module mips32_regfile.
+Setting constant 0-bit at position 17 on $procdff$1801 ($dlatch) from module mips32_regfile.
+Setting constant 0-bit at position 18 on $procdff$1801 ($dlatch) from module mips32_regfile.
+Setting constant 0-bit at position 19 on $procdff$1801 ($dlatch) from module mips32_regfile.
+Setting constant 0-bit at position 20 on $procdff$1801 ($dlatch) from module mips32_regfile.
+Setting constant 0-bit at position 21 on $procdff$1801 ($dlatch) from module mips32_regfile.
+Setting constant 0-bit at position 22 on $procdff$1801 ($dlatch) from module mips32_regfile.
+Setting constant 0-bit at position 23 on $procdff$1801 ($dlatch) from module mips32_regfile.
+Setting constant 0-bit at position 24 on $procdff$1801 ($dlatch) from module mips32_regfile.
+Setting constant 0-bit at position 25 on $procdff$1801 ($dlatch) from module mips32_regfile.
+Setting constant 0-bit at position 26 on $procdff$1801 ($dlatch) from module mips32_regfile.
+Setting constant 0-bit at position 27 on $procdff$1801 ($dlatch) from module mips32_regfile.
+Setting constant 0-bit at position 28 on $procdff$1801 ($dlatch) from module mips32_regfile.
+Setting constant 0-bit at position 29 on $procdff$1801 ($dlatch) from module mips32_regfile.
+Setting constant 0-bit at position 30 on $procdff$1801 ($dlatch) from module mips32_regfile.
+Setting constant 0-bit at position 31 on $procdff$1801 ($dlatch) from module mips32_regfile.
+Setting constant 1-bit at position 0 on $procdff$1966 ($adff) from module mips32_regfile.
+Setting constant 1-bit at position 1 on $procdff$1966 ($adff) from module mips32_regfile.
+Setting constant 1-bit at position 2 on $procdff$1966 ($adff) from module mips32_regfile.
+Setting constant 1-bit at position 3 on $procdff$1966 ($adff) from module mips32_regfile.
+Setting constant 1-bit at position 4 on $procdff$1966 ($adff) from module mips32_regfile.
+Setting constant 1-bit at position 0 on $procdff$1971 ($adff) from module mips32_regfile.
+Setting constant 1-bit at position 1 on $procdff$1971 ($adff) from module mips32_regfile.
+Setting constant 1-bit at position 2 on $procdff$1971 ($adff) from module mips32_regfile.
+Setting constant 1-bit at position 3 on $procdff$1971 ($adff) from module mips32_regfile.
+Setting constant 1-bit at position 4 on $procdff$1971 ($adff) from module mips32_regfile.
+Setting constant 1-bit at position 5 on $procdff$1971 ($adff) from module mips32_regfile.
+Setting constant 1-bit at position 6 on $procdff$1971 ($adff) from module mips32_regfile.
+Setting constant 1-bit at position 7 on $procdff$1971 ($adff) from module mips32_regfile.
+Setting constant 1-bit at position 8 on $procdff$1971 ($adff) from module mips32_regfile.
+Setting constant 1-bit at position 9 on $procdff$1971 ($adff) from module mips32_regfile.
+Setting constant 1-bit at position 10 on $procdff$1971 ($adff) from module mips32_regfile.
+Setting constant 1-bit at position 11 on $procdff$1971 ($adff) from module mips32_regfile.
+Setting constant 1-bit at position 12 on $procdff$1971 ($adff) from module mips32_regfile.
+Setting constant 1-bit at position 13 on $procdff$1971 ($adff) from module mips32_regfile.
+Setting constant 1-bit at position 14 on $procdff$1971 ($adff) from module mips32_regfile.
+Setting constant 1-bit at position 15 on $procdff$1971 ($adff) from module mips32_regfile.
+Setting constant 1-bit at position 16 on $procdff$1971 ($adff) from module mips32_regfile.
+Setting constant 1-bit at position 17 on $procdff$1971 ($adff) from module mips32_regfile.
+Setting constant 1-bit at position 18 on $procdff$1971 ($adff) from module mips32_regfile.
+Setting constant 1-bit at position 19 on $procdff$1971 ($adff) from module mips32_regfile.
+Setting constant 1-bit at position 20 on $procdff$1971 ($adff) from module mips32_regfile.
+Setting constant 1-bit at position 21 on $procdff$1971 ($adff) from module mips32_regfile.
+Setting constant 1-bit at position 22 on $procdff$1971 ($adff) from module mips32_regfile.
+Setting constant 1-bit at position 23 on $procdff$1971 ($adff) from module mips32_regfile.
+Setting constant 1-bit at position 24 on $procdff$1971 ($adff) from module mips32_regfile.
+Setting constant 1-bit at position 25 on $procdff$1971 ($adff) from module mips32_regfile.
+Setting constant 1-bit at position 26 on $procdff$1971 ($adff) from module mips32_regfile.
+Setting constant 1-bit at position 27 on $procdff$1971 ($adff) from module mips32_regfile.
+Setting constant 1-bit at position 28 on $procdff$1971 ($adff) from module mips32_regfile.
+Setting constant 1-bit at position 29 on $procdff$1971 ($adff) from module mips32_regfile.
+Setting constant 1-bit at position 30 on $procdff$1971 ($adff) from module mips32_regfile.
+Setting constant 1-bit at position 31 on $procdff$1971 ($adff) from module mips32_regfile.
+Adding EN signal on $procdff$2021 ($adff) from module mips32_cpu (D = \ifid_instruction [15:11], Q = \idex_rd).
+Adding EN signal on $procdff$2011 ($adff) from module mips32_cpu (D = \ifid_instruction [25:21], Q = \idex_rs).
+Adding EN signal on $procdff$2071 ($adff) from module mips32_cpu (D = \decode_branch_equal, Q = \idex_branch_equal).
+Adding EN signal on $procdff$2026 ($adff) from module mips32_cpu (D = $procmux$1547_Y, Q = \idex_operand_a).
+Adding EN signal on $procdff$2066 ($adff) from module mips32_cpu (D = \decode_memory_write, Q = \idex_memory_write).
+Adding EN signal on $procdff$2141 ($adff) from module mips32_cpu (D = \exmem_pc, Q = \memwb_pc).
+Adding EN signal on $procdff$2166 ($adff) from module mips32_cpu (D = \exmem_memory_write, Q = \memwb_memory_write).
+Adding EN signal on $procdff$2171 ($adff) from module mips32_cpu (D = \exmem_alu_result, Q = \memwb_memory_address).
+Adding EN signal on $procdff$2031 ($adff) from module mips32_cpu (D = $procmux$1525_Y, Q = \idex_operand_b).
+Adding EN signal on $procdff$2131 ($adff) from module mips32_cpu (D = \execute_operand_b_register, Q = \exmem_store_data).
+Adding EN signal on $procdff$2151 ($adff) from module mips32_cpu (D = \exmem_register_write, Q = \memwb_register_write).
+Adding EN signal on $procdff$2121 ($adff) from module mips32_cpu (D = \idex_memory_write, Q = \exmem_memory_write).
+Adding EN signal on $procdff$2016 ($adff) from module mips32_cpu (D = \ifid_instruction [20:16], Q = \idex_rt).
+Adding EN signal on $procdff$2036 ($adff) from module mips32_cpu (D = $ternary$rtl/mips32_cpu.sv:368$107_Y, Q = \idex_immediate).
+Adding EN signal on $procdff$2076 ($adff) from module mips32_cpu (D = \decode_branch_not_equal, Q = \idex_branch_not_equal).
+Adding EN signal on $procdff$2091 ($adff) from module mips32_cpu (D = $procmux$1308_Y, Q = \exmem_valid).
+Adding EN signal on $procdff$2186 ($adff) from module mips32_cpu (D = $procmux$1110_Y, Q = \exception_state).
+Adding EN signal on $procdff$2096 ($adff) from module mips32_cpu (D = \idex_pc, Q = \exmem_pc).
+Adding EN signal on $procdff$2041 ($adff) from module mips32_cpu (D = \decode_alu_operation, Q = \idex_alu_operation).
+Adding EN signal on $procdff$2126 ($adff) from module mips32_cpu (D = \execute_result, Q = \exmem_alu_result).
+Adding EN signal on $procdff$2176 ($adff) from module mips32_cpu (D = \exmem_store_data, Q = \memwb_memory_data).
+Adding EN signal on $procdff$2001 ($adff) from module mips32_cpu (D = \ifid_pc, Q = \idex_pc).
+Adding EN signal on $procdff$2156 ($adff) from module mips32_cpu (D = \exmem_destination, Q = \memwb_destination).
+Adding EN signal on $procdff$2061 ($adff) from module mips32_cpu (D = \decode_memory_read, Q = \idex_memory_read).
+Adding EN signal on $procdff$2006 ($adff) from module mips32_cpu (D = \ifid_instruction, Q = \idex_instruction).
+Adding EN signal on $procdff$2146 ($adff) from module mips32_cpu (D = \exmem_instruction, Q = \memwb_instruction).
+Adding EN signal on $procdff$2161 ($adff) from module mips32_cpu (D = $ternary$rtl/mips32_cpu.sv:325$105_Y, Q = \memwb_register_data).
+Adding EN signal on $procdff$2046 ($adff) from module mips32_cpu (D = \decode_alu_uses_immediate, Q = \idex_alu_uses_immediate).
+Adding EN signal on $procdff$1976 ($adff) from module mips32_cpu (D = $procmux$1718_Y, Q = \program_counter).
+Adding EN signal on $procdff$2081 ($adff) from module mips32_cpu (D = \decode_check_overflow, Q = \idex_check_overflow).
+Adding EN signal on $procdff$2106 ($adff) from module mips32_cpu (D = \idex_register_write, Q = \exmem_register_write).
+Adding EN signal on $procdff$1981 ($adff) from module mips32_cpu (D = $procmux$1712_Y, Q = \ifid_valid).
+Adding EN signal on $procdff$2051 ($adff) from module mips32_cpu (D = \decode_register_write, Q = \idex_register_write).
+Adding EN signal on $procdff$1986 ($adff) from module mips32_cpu (D = \program_counter, Q = \ifid_pc).
+Adding EN signal on $procdff$2111 ($adff) from module mips32_cpu (D = $ternary$rtl/mips32_cpu.sv:206$68_Y, Q = \exmem_destination).
+Adding EN signal on $procdff$2116 ($adff) from module mips32_cpu (D = \idex_memory_read, Q = \exmem_memory_read).
+Adding EN signal on $procdff$1991 ($adff) from module mips32_cpu (D = \imem_instruction_i, Q = \ifid_instruction).
+Adding EN signal on $procdff$2086 ($adff) from module mips32_cpu (D = \decode_illegal, Q = \idex_illegal).
+Adding EN signal on $procdff$2056 ($adff) from module mips32_cpu (D = \decode_destination_is_rd, Q = \idex_destination_is_rd).
+Adding EN signal on $procdff$1996 ($adff) from module mips32_cpu (D = $procmux$1658_Y, Q = \idex_valid).
+Adding EN signal on $procdff$2101 ($adff) from module mips32_cpu (D = \idex_instruction, Q = \exmem_instruction).
+
+7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mips32_regfile..
+Finding unused cells or wires in module \mips32_decoder..
+Finding unused cells or wires in module \mips32_cpu..
+Finding unused cells or wires in module \mips32_alu..
+Removed 243 unused cells and 981 unused wires.
+<suppressed ~248 debug messages>
+
+7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mips32_alu.
+Optimizing module mips32_cpu.
+<suppressed ~1 debug messages>
+Optimizing module mips32_decoder.
+Optimizing module mips32_regfile.
+
+7.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \mips32_alu..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \mips32_cpu..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \mips32_decoder..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \mips32_regfile..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~33 debug messages>
+
+7.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \mips32_alu.
+  Optimizing cells in module \mips32_cpu.
+  Optimizing cells in module \mips32_decoder.
+  Optimizing cells in module \mips32_regfile.
+Performed a total of 0 changes.
+
+7.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mips32_alu'.
+Finding identical cells in module `\mips32_cpu'.
+<suppressed ~612 debug messages>
+Finding identical cells in module `\mips32_decoder'.
+Finding identical cells in module `\mips32_regfile'.
+Removed a total of 204 cells.
+
+7.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mips32_alu..
+Finding unused cells or wires in module \mips32_cpu..
+Finding unused cells or wires in module \mips32_decoder..
+Finding unused cells or wires in module \mips32_regfile..
+Removed 0 unused cells and 204 unused wires.
+<suppressed ~1 debug messages>
+
+7.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mips32_alu.
+Optimizing module mips32_cpu.
+Optimizing module mips32_decoder.
+Optimizing module mips32_regfile.
+
+7.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \mips32_alu..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \mips32_cpu..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \mips32_decoder..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \mips32_regfile..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~33 debug messages>
+
+7.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \mips32_alu.
+  Optimizing cells in module \mips32_cpu.
+  Optimizing cells in module \mips32_decoder.
+  Optimizing cells in module \mips32_regfile.
+Performed a total of 0 changes.
+
+7.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mips32_alu'.
+Finding identical cells in module `\mips32_cpu'.
+Finding identical cells in module `\mips32_decoder'.
+Finding identical cells in module `\mips32_regfile'.
+Removed a total of 0 cells.
+
+7.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mips32_alu..
+Finding unused cells or wires in module \mips32_cpu..
+Finding unused cells or wires in module \mips32_decoder..
+Finding unused cells or wires in module \mips32_regfile..
+
+7.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mips32_alu.
+Optimizing module mips32_cpu.
+Optimizing module mips32_decoder.
+Optimizing module mips32_regfile.
+
+7.23. Finished OPT passes. (There is nothing left to do.)
+
+8. Executing CHECK pass (checking for obvious problems).
+Checking module mips32_alu...
+Checking module mips32_cpu...
+Checking module mips32_decoder...
+Checking module mips32_regfile...
+Found and reported 0 problems.
+
+9. Printing statistics.
+
+=== mips32_alu ===
+
+   Number of wires:                 21
+   Number of wire bits:            272
+   Number of public wires:           5
+   Number of public wire bits:     101
+   Number of ports:                  5
+   Number of port bits:            101
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 18
+     $add                            1
+     $and                            1
+     $eq                             4
+     $logic_and                      2
+     $logic_not                      1
+     $not                            1
+     $or                             1
+     $pmux                           2
+     $sub                            1
+     $xor                            4
+
+=== mips32_cpu ===
+
+   Number of wires:                223
+   Number of wire bits:           2069
+   Number of public wires:          99
+   Number of public wire bits:    1255
+   Number of ports:                 24
+   Number of port bits:            340
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                189
+     $add                            3
+     $adff                           2
+     $adffe                         41
+     $eq                            11
+     $logic_and                     33
+     $logic_not                      4
+     $logic_or                       6
+     $mux                           56
+     $ne                            11
+     $not                            6
+     $reduce_and                     8
+     $reduce_bool                    5
+     mips32_alu                      1
+     mips32_decoder                  1
+     mips32_regfile                  1
+
+=== mips32_decoder ===
+
+   Number of wires:                 53
+   Number of wire bits:             93
+   Number of public wires:          14
+   Number of public wire bits:      48
+   Number of ports:                 14
+   Number of port bits:             48
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 52
+     $eq                            12
+     $logic_not                      2
+     $mux                           25
+     $pmux                           4
+     $reduce_or                      9
+
+=== mips32_regfile ===
+
+   Number of wires:                171
+   Number of wire bits:           1330
+   Number of public wires:          41
+   Number of public wire bits:    1138
+   Number of ports:                  9
+   Number of port bits:            114
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                163
+     $adffe                         31
+     $eq                            93
+     $logic_and                      1
+     $logic_not                      2
+     $mux                            2
+     $pmux                           2
+     $reduce_and                    31
+     $reduce_bool                    1
+
+=== design hierarchy ===
+
+   mips32_cpu                        1
+     mips32_alu                      1
+     mips32_decoder                  1
+     mips32_regfile                  1
+
+   Number of wires:                468
+   Number of wire bits:           3764
+   Number of public wires:         159
+   Number of public wire bits:    2542
+   Number of ports:                 52
+   Number of port bits:            603
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                419
+     $add                            4
+     $adff                           2
+     $adffe                         72
+     $and                            1
+     $eq                           120
+     $logic_and                     36
+     $logic_not                      9
+     $logic_or                       6
+     $mux                           83
+     $ne                            11
+     $not                            7
+     $or                             1
+     $pmux                           8
+     $reduce_and                    39
+     $reduce_bool                    6
+     $reduce_or                      9
+     $sub                            1
+     $xor                            4
+
+Warnings: 1 unique messages, 1 total
+End of script. Logfile hash: a6911bc734, CPU: user 0.12s system 0.01s, MEM: 20.91 MB peak
+Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+Time spent: 17% 5x opt_expr (0 sec), 16% 3x opt_dff (0 sec), ...

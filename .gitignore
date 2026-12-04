@@ -1,0 +1,10 @@
+__pycache__/
+.pytest_cache/
+.venv/
+
+**/build/*.vvp
+**/build/**/*.vvp
+**/build/cocotb_*/
+**/build/fault_injection/sim/
+**/build/fault_injection/rtl/
+**/obj_dir/
